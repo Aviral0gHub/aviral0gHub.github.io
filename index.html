@@ -1,76 +1,420 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Aviral Nigam — AI safety and LLM evaluation. Selected work on missing information, calibration, and claim verification."><meta name="theme-color" content="#efe9dc"><title>Aviral Nigam — AI safety & evaluation</title><link rel="stylesheet" href="vendor/fonts.css?v=20261010"><script>(()=>{let saved;try{saved=localStorage.getItem("aviral-theme")}catch{}document.documentElement.dataset.theme=(saved==="dark"||saved==="light")?saved:(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Aviral Nigam works on AI safety and LLM evaluation. Intern at SuperAlign.ai, student at MIT Manipal.">
+<title>Aviral Nigam | AI safety</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Rozha+One&display=swap">
 <style>
-:root{--bg:#efe9dc;--ink:#11110f;--muted:#5b5852;--line:#bdb6a8;--green:#143ccc;--accent:#f0442d;--white:#f7f2e8;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font-family:"Inter",Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}button,a,input{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}a{color:inherit;text-underline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:5px}button:disabled{cursor:default;opacity:.45}.app{min-height:100svh;display:grid;grid-template-columns:208px 1fr}.rail{padding:36px 26px;background:#203c30;color:#eef3eb;display:flex;flex-direction:column;position:sticky;top:0;height:100svh}.mark{font:500 25px Georgia,serif;letter-spacing:-1px}.rail small{display:block;font:10px/1.7 var(--mono);color:#b6c6b9;margin-top:12px}.nav{display:grid;gap:7px;margin-top:78px}.nav a{display:flex;justify-content:space-between;text-decoration:none;padding:13px 12px;border:1px solid transparent;border-radius:4px;font-size:13px;color:#b8c9bd}.nav a:hover{background:#294a3a;color:white}.nav a[aria-current=page]{background:var(--accent);color:#233c2b}.nav span{font:10px var(--mono);opacity:.65}.rail-foot{margin-top:auto;font:10px/1.9 var(--mono);color:#b6c6b9}.rail-foot a{display:inline-block;margin-top:15px;color:#eef3eb;font-family:Arial;font-size:12px}.workspace{padding:0 48px;max-width:1440px;width:100%;margin:0 auto;display:flex;flex-direction:column;min-width:0}.topbar{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}.eyebrow{font:10px/1.7 var(--mono);letter-spacing:.08em;text-transform:uppercase}.topbar .status{font-size:11px;color:var(--muted)}.status::before{content:'';display:inline-block;width:6px;height:6px;background:#527953;border-radius:50%;margin-right:8px}.resume-link{font-size:12px;text-decoration:none}.resume-link:hover{text-decoration:underline}.view{display:none;padding:36px 0 24px;flex:1}.view.active{display:block;animation:appear .25s ease-out}@keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}h1,h2,h3,p{margin:0}h1{font-size:clamp(52px,6vw,86px);font-weight:400;line-height:1.03;letter-spacing:-.075em;margin:20px 0 20px}h1 span{display:block;font-family:Georgia,serif;font-style:italic;letter-spacing:-.055em}h2{font-size:36px;font-weight:400;letter-spacing:-.05em;margin:12px 0 18px}h3{font-size:22px;font-weight:400;letter-spacing:-.025em}.muted{color:var(--muted)}.intro{font-size:18px;line-height:1.55;max-width:420px;color:#4e6054}.home-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:34px;align-items:center}.home-copy{padding:10px 0 22px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.button{display:inline-flex;align-items:center;justify-content:center;gap:18px;text-decoration:none;font-size:12px;border:1px solid var(--line);padding:13px 18px;border-radius:4px;background:transparent;color:var(--ink)}.button:hover{border-color:var(--green);background:#e8ecdf}.button.primary{background:var(--green);border-color:var(--green);color:white}.button.primary:hover{background:#194330}.scene{height:400px;position:relative;border-radius:5px;overflow:hidden;background:#e7ebe0;border:1px solid #d7dfcf;touch-action:pan-y}.scene canvas{display:block;width:100%;height:100%;position:relative;z-index:1;touch-action:pan-y;cursor:grab}.scene canvas:active{cursor:grabbing}.scene .scene-label{position:absolute;top:20px;left:20px;z-index:2;font:9px var(--mono);letter-spacing:.05em;color:#48604e}.scene-foot{position:absolute;bottom:18px;left:20px;right:20px;z-index:2;display:flex;align-items:center;gap:14px;color:#4e6354;font:9px var(--mono)}.scene-foot label{white-space:nowrap}.scene-foot input{width:100%;accent-color:var(--green)}.pause{background:#f3f5ec;border:1px solid #bac7b6;border-radius:3px;padding:6px 9px;color:#3f5646;font:9px var(--mono)}.fallback{position:absolute;inset:50px 45px 60px;display:grid;place-items:center}.fallback svg{width:100%;height:100%;opacity:.7}.scene.live .fallback{display:none}.home-meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:32px;padding:23px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.home-meta strong{display:block;font-size:13px;font-weight:400;margin-top:7px}.featured{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0}.featured p{font-size:13px;margin-top:7px;line-height:1.5;color:var(--muted)}.text-link{font-size:12px;text-decoration:none;white-space:nowrap}.text-link:hover{text-decoration:underline}.footer{padding:17px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;color:var(--muted);font:10px var(--mono)}.footer a{text-decoration:none}.work-heading{display:flex;align-items:baseline;justify-content:space-between}.work-heading p{font-size:12px;color:var(--muted)}.work-grid{display:grid;grid-template-columns:245px 1fr;gap:30px;margin-top:20px}.project-list{display:grid;gap:4px;align-content:start}.project-select{background:none;border:1px solid transparent;border-top:1px solid var(--line);padding:18px 14px;text-align:left;color:var(--ink);border-radius:4px}.project-select:hover{background:#e8ece3}.project-select[aria-pressed=true]{background:#e2e9da;border-color:#c7d4bc}.project-select small{display:block;font:9px var(--mono);color:var(--muted);margin-bottom:7px}.project-select strong{display:block;font-size:14px;font-weight:400;line-height:1.4}.project-select span{display:block;font-size:11px;color:var(--muted);margin-top:6px}.detail{padding:24px 28px;background:var(--white);border:1px solid var(--line);border-radius:5px;min-height:465px}.detail h3{font-size:29px;line-height:1.1;margin:12px 0 17px;max-width:500px}.detail p{font-size:13px;line-height:1.7;max-width:650px;color:#546258;margin-bottom:16px}.pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px}.pill{font:9px var(--mono);border:1px solid var(--line);padding:6px 8px;border-radius:3px}.experiment{margin:20px 0 15px}.segmented{display:inline-flex;gap:3px;padding:3px;background:#ecf0e8;border-radius:4px;margin-bottom:12px}.segmented button{border:0;background:none;padding:8px 11px;color:var(--muted);font-size:11px;border-radius:3px}.segmented button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #233c2b15}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px 4px;line-height:1.3}th{font:9px var(--mono);color:var(--muted);font-weight:400}td:not(:first-child),th:not(:first-child){text-align:right}.note{font-size:11px!important;line-height:1.65!important;color:#788076!important;border-left:2px solid #cbd5be;padding-left:12px}.detail-links{display:flex;gap:22px;margin-top:18px;flex-wrap:wrap}.detail-links a{font-size:11px}.metric{font-size:42px;letter-spacing:-.04em;color:var(--green);margin:20px 0 6px}.metric small{display:inline;font-size:12px;letter-spacing:0;margin-left:10px;color:var(--muted)}.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;margin-top:30px}.about-copy p{font-size:16px;line-height:1.75;margin-bottom:24px;color:#526157}.about-copy p:first-child{color:var(--ink);font-size:23px;line-height:1.5;letter-spacing:-.025em}.about-row{border-top:1px solid var(--line);padding:20px 0}.about-row h3{font-size:16px;margin:9px 0}.about-row p{font-size:12px;line-height:1.7;color:var(--muted)}.contact-body{max-width:680px;padding:50px 0 70px}.contact-body h2{font-size:clamp(38px,5vw,64px);line-height:1.1;margin-bottom:24px}.contact-body p{font-size:16px;line-height:1.7;color:var(--muted);max-width:510px}.email{display:inline-block;font-size:clamp(18px,2.5vw,28px);margin-top:32px;text-decoration:none;border-bottom:1px solid var(--green);padding-bottom:8px}.copy{margin-left:12px;border:0;background:#e2e8d8;color:var(--green);font:10px var(--mono);padding:9px 12px;border-radius:3px}.contact-socials{display:flex;gap:28px;margin-top:36px;font-size:12px}.toast{min-height:24px;margin-top:10px;font:11px var(--mono);color:var(--green)}
-@media(min-width:1350px){.workspace{padding:0 65px}.view{padding-top:45px}.scene{height:440px}.home-grid{gap:50px}}@media(max-width:1100px){.app{grid-template-columns:172px 1fr}.rail{padding:28px 18px}.workspace{padding:0 30px}.scene{height:350px}.work-grid{grid-template-columns:205px 1fr;gap:18px}.detail{padding:22px}.home-grid{gap:22px}.intro{font-size:16px}}@media(max-width:760px){.app{display:block}.rail{height:auto;position:sticky;z-index:5;padding:17px 20px;display:grid;grid-template-columns:1fr auto;gap:15px;background:#203c30}.mark{font-size:20px}.rail small,.rail-foot{display:none}.nav{display:flex;grid-column:1/3;margin:0;gap:4px;justify-content:space-between}.nav a{padding:9px 12px;font-size:12px}.nav span{display:none}.workspace{padding:0 22px}.topbar{min-height:60px}.status{display:none}.view{padding-top:24px}.home-grid{display:block}.home-copy{padding:0 0 25px}h1{font-size:64px;line-height:1;margin-top:15px}.intro{max-width:440px}.scene{height:290px}.home-meta{gap:12px;margin-top:22px}.home-meta .eyebrow{font-size:8px}.home-meta strong{font-size:11px;line-height:1.5}.featured{align-items:flex-start}.featured p{max-width:240px}.work-heading{display:block}.work-grid{display:block}.project-list{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}.project-select{border:1px solid var(--line);padding:12px;min-height:106px}.detail{min-height:0;padding:20px}.detail h3{font-size:26px}.about-grid{display:block;margin-top:20px}.about-copy{margin-bottom:30px}.contact-body{padding:20px 0 60px}.contact-body h2{font-size:46px}.footer{font-size:8px}.work-heading h2{margin-bottom:8px}th,td{font-size:10px;padding:10px 2px}.segmented button{font-size:10px;padding:8px}.scene-foot{font-size:8px}.contact-socials{gap:20px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{
+  --paper:#f1f5f4;--ink:#14203a;--muted:#4d5a70;--line:#c3cdd1;--pink:#b81f55;--gold:#f2b632;
+  --top:#4f9fd6;--bot:#cfe8ef;--far:#76a3ad;--near:#2b6350;--sea:#5ba5bc;--on-sky:#14203a;--dark:0;
+  --display:"Rozha One",Georgia,serif;--body:"Hind",Arial,sans-serif;color-scheme:light}
+html[data-night]{--paper:#0f1630;--ink:#e9edf5;--muted:#a9b3ca;--line:#323d63;--pink:#ff86ab;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.65 var(--body);transition:background .5s,color .5s}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--pink)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.wrap{width:min(1120px,100% - 44px);margin-inline:auto}
 
-.rail{background:var(--bg);color:var(--ink);border-right:1px solid var(--ink)}
-.mark{font-family:"Newsreader",Georgia,serif;font-size:34px;color:var(--accent)}
-.rail small,.rail-foot{color:var(--muted)}.rail-foot a{color:var(--ink)}
-.nav a{color:var(--muted);border-radius:0}.nav a:hover{background:#e4ddd0;color:var(--ink)}.nav a[aria-current=page]{background:var(--ink);color:var(--bg)}.nav span{color:var(--accent);opacity:1}
-.topbar{border-color:var(--ink)}.status::before{background:var(--accent)}
-h1{font-family:"Newsreader",Georgia,serif;font-size:clamp(60px,7vw,108px);line-height:.94;letter-spacing:-.055em;margin:20px 0 26px}
-h1 span{font-family:inherit;color:var(--accent);letter-spacing:-.065em}
-h2{font-family:"Newsreader",Georgia,serif;font-size:43px;letter-spacing:-.035em;line-height:1.08}
-.intro{color:#4e4b45;font-size:18px;line-height:1.55}.button{border-radius:0}.button.primary{background:var(--green)}.button.primary:hover{background:#102c99}.button:hover{background:#e4ddd0}
-.scene{background:#e6dfd2;border-color:#bbb3a4;border-radius:0}.scene .scene-label,.scene-foot{color:#57534b}.scene-foot input{accent-color:var(--green)}.pause{border-radius:0;background:var(--bg);color:var(--ink);border-color:var(--line)}
-.home-meta{border-color:var(--ink)}.home-meta strong{font-size:13px}.text-link{color:var(--green)}.featured .eyebrow{color:var(--accent)}
-.project-select{border-radius:0}.project-select:hover{background:#e4ddd0}.project-select[aria-pressed=true]{background:#e4ddd0;border-color:var(--ink);border-left:3px solid var(--accent)}.project-select small{color:var(--accent)}.detail{border-radius:0;border-color:var(--ink)}.detail h3{font-family:"Newsreader",Georgia,serif;font-size:36px;line-height:1.06;letter-spacing:-.035em}.detail p{color:#4e4b45}.pill{border-radius:0}.segmented{background:#e6dfd2;border-radius:0}.segmented button{border-radius:0}.segmented button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.note{border-left-color:var(--accent);color:var(--muted)!important}.detail-links a{color:var(--green)}.metric{font-family:"Newsreader",Georgia,serif;font-size:48px}.about-copy p{color:#4e4b45}.about-row h3{font-family:"Newsreader",Georgia,serif;font-size:23px}.about-row{border-color:var(--ink)}.contact-body h2{font-family:"Newsreader",Georgia,serif}.email{border-color:var(--accent)}.copy{background:#e4ddd0;border-radius:0}.footer{border-color:var(--ink)}
-@media(max-width:760px){.rail{border-right:0;border-bottom:1px solid var(--ink)}.mark{font-size:27px}.rail .nav a{padding:8px 12px}h1{font-size:78px;line-height:.94}.home-copy{padding-bottom:25px}.intro{font-size:16px}h2{font-size:38px}.detail h3{font-size:32px}.contact-body h2{font-size:48px}}
+/* Scene */
+.scene{position:relative;height:min(86svh,780px);min-height:560px;overflow:hidden;
+  background:linear-gradient(var(--top),var(--bot) 78%);color:var(--on-sky)}
+.stars{position:absolute;inset:0 0 40%;opacity:var(--dark);background-image:
+  radial-gradient(circle at 20% 30%,#fff 1px,transparent 2px),
+  radial-gradient(circle at 70% 60%,#fff 1px,transparent 2px),
+  radial-gradient(circle at 45% 85%,#ffffffa0 1px,transparent 2px),
+  radial-gradient(circle at 88% 15%,#ffffffb0 1px,transparent 2px);
+  background-size:230px 190px,310px 240px,170px 210px,270px 150px}
+.orb{position:absolute;width:92px;height:92px;margin:-46px;border-radius:50%;background:#ffd76a}
+.orb.moon{width:58px;height:58px;margin:-29px;background:#eef1fb}
+.cloud{position:absolute;width:260px;fill:#fff;opacity:calc(.72 - var(--dark)*.6);animation:drift 90s ease-in-out infinite alternate}
+.cloud.a{top:17%;right:12%}
+.cloud.b{top:37%;right:42%;width:170px;animation-duration:120s}
+@keyframes drift{to{transform:translateX(-140px)}}
+.land{position:absolute;inset:auto 0 0;width:100%;height:46%}
+#rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.top{position:relative;display:flex;justify-content:space-between;gap:18px;padding-top:24px;font-weight:500}
+.top a{text-decoration:none}
+.top a:hover{color:inherit;text-decoration:underline}
+.top nav{display:flex;gap:24px}
+.hello{position:relative;margin-top:clamp(34px,7vh,76px)}
+h1{font-size:clamp(58px,11.5vw,148px);line-height:.92;letter-spacing:-.01em}
+.hindi{font-family:var(--display);font-size:clamp(22px,3vw,34px);margin-top:14px}
+.hello p:last-child{max-width:30em;font-size:clamp(18px,2vw,22px);line-height:1.5;margin-top:12px;font-weight:500}
 
+/* Day control */
+.day{border-bottom:1px solid var(--line)}
+.day .wrap{display:flex;align-items:center;gap:18px;padding:14px 0;font-size:16px}
+.day output{min-width:11.5em;font-weight:600;font-variant-numeric:tabular-nums}
+.day input{flex:1;min-width:0;accent-color:var(--pink)}
+.day button,.copy{border:1px solid var(--line);background:none;border-radius:99px;padding:5px 16px}
+.day button:hover,.copy:hover,.day button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
-.app{display:block}.rail{height:70px;position:sticky;top:0;z-index:10;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0 48px;border-right:0;border-bottom:1px solid var(--ink);gap:25px;background:var(--bg)}.rail .mark{font:500 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}.rail small,.rail-foot{display:none}.nav{display:flex;gap:10px;margin:0}.nav a{font:500 10px "IBM Plex Mono",monospace;text-transform:uppercase;padding:10px 14px;gap:14px}.workspace{max-width:1440px;min-height:calc(100svh - 70px)}.topbar{min-height:62px;border-color:var(--line)}.view{padding-top:28px}.home-grid{grid-template-columns:1.2fr .8fr;gap:54px;align-items:center}.home-copy{padding:0 0 10px}.home-copy>.eyebrow{color:var(--green)}h1.editorial-title{font-size:clamp(80px,8.5vw,132px);line-height:.80;margin:20px 0 20px;font-weight:500;letter-spacing:-.068em}.editorial-title .line{display:block;color:var(--ink);font-style:normal}.editorial-title .line:nth-child(2){padding-left:70px;color:var(--accent);font-style:italic}.editorial-title .line:nth-child(3){padding-left:14px;letter-spacing:-.065em}.intro{max-width:610px;font-size:16px}.actions{margin-top:20px}.scene{height:390px}.home-meta{margin-top:26px;padding:18px 0}.featured{padding:12px 0}.footer{margin-top:auto}.about-grid{gap:50px}.contact-body{padding-top:25px}
-@media(min-width:1350px){.view{padding-top:28px}.workspace{padding:0 65px}.scene{height:430px}.home-grid{gap:70px}}
-@media(max-width:1100px){.rail{padding:0 30px}.home-grid{grid-template-columns:1.1fr .9fr;gap:28px}.scene{height:360px}h1.editorial-title{font-size:100px}}
-@media(max-width:760px){.rail{height:auto;min-height:100px;display:flex;flex-direction:column;gap:10px;align-items:stretch;padding:17px 22px 12px}.rail .mark{font-size:10px}.nav{justify-content:space-between;gap:3px}.nav a{font-size:9px;padding:8px 10px}.workspace{min-height:calc(100svh - 100px)}.home-grid{display:block}.home-copy{padding-bottom:26px}h1.editorial-title{font-size:clamp(73px,19vw,100px);margin:24px 0;line-height:.85}.editorial-title .line:nth-child(2){padding-left:36px}.editorial-title .line:nth-child(3){padding-left:7px}.scene{height:300px}.intro{font-size:15px;line-height:1.65}.actions{margin-top:20px}.home-meta{padding:18px 0}.topbar{min-height:56px}.about-grid{display:block}}
+/* Content */
+section{padding:84px 0;border-bottom:1px solid var(--line);scroll-margin-top:10px}
+.split{display:grid;grid-template-columns:4fr 7fr;gap:56px}
+h2{font-size:clamp(36px,4.6vw,56px)}
+h3{font-size:28px}
+.when{color:var(--muted);margin-top:10px}
+.prose p+p{margin-top:18px}
+.prose .lead{font-size:23px;line-height:1.5}
+.job+.job{margin-top:42px}
+.job p{margin-top:10px}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:24px 44px 24px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:18px;font:400 34px/1 var(--body);color:var(--pink)}
+details[open] summary::after{content:"\2212"}
+summary:hover h3{color:var(--pink)}
+summary p{color:var(--muted);margin-top:5px}
+.inside{padding:0 44px 30px 0}
+.inside>*+*{margin-top:16px}
+.big{font-family:var(--display);font-size:52px;line-height:1;color:var(--pink)}
+.limit{color:var(--muted);font-size:16px;border-top:1px dashed var(--line);padding-top:14px}
+.links{display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:500}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.keys{position:relative;display:flex;height:190px;margin-top:30px;max-width:620px;touch-action:manipulation}
+.keys button{border:1px solid #14203a;padding:0;border-radius:0 0 7px 7px}
+.white{flex:1;background:#fff}
+.black{position:absolute;top:0;width:8%;height:61%;background:#14203a}
+.white:active,.white.on{background:var(--gold)}
+.black:active,.black.on{background:#b81f55}
+.contact h2{font-size:clamp(40px,7vw,84px);max-width:11em}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:28px 0 22px;font-size:clamp(20px,2.6vw,28px);font-weight:500}
+.mail a{overflow-wrap:anywhere}
+.copy{font-size:16px}
+footer{padding:26px 0 40px;color:var(--muted);font-size:16px}
+@media(max-width:760px){
+  body{font-size:17px}
+  .top{flex-direction:column;gap:6px}
+  .top nav{gap:18px}
+  .split{grid-template-columns:1fr;gap:28px}
+  section{padding:58px 0}
+  .day .wrap{flex-wrap:wrap;gap:10px 12px}
+  .day output{flex:1 0 100%}
+  .cloud.a{top:8%}
+  .keys{height:150px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cloud{animation:none}body{transition:none}}
+</style>
+</head>
+<body>
 
+<header class="scene" id="scene">
+  <div class="stars"></div>
+  <div class="orb" id="orb"></div>
+  <svg class="cloud a" viewBox="0 0 260 60" aria-hidden="true"><rect x="40" width="130" height="20" rx="10"/><rect y="20" width="230" height="20" rx="10"/><rect x="90" y="40" width="170" height="20" rx="10"/></svg>
+  <svg class="cloud b" viewBox="0 0 260 60" aria-hidden="true"><rect x="70" width="110" height="20" rx="10"/><rect x="10" y="20" width="240" height="20" rx="10"/></svg>
+  <svg class="land" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <path id="frond" d="M0 0C20-26 62-28 90 12 58-8 26-6 0 0Z"/>
+      <g id="palm">
+        <path d="M-5 0C-2-60 4-110 22-160L29-158C14-108 8-60 9 0Z"/>
+        <g transform="translate(25 -160)">
+          <use href="#frond"/><use href="#frond" transform="rotate(-38)"/><use href="#frond" transform="rotate(34)"/>
+          <use href="#frond" transform="scale(-1 1)"/><use href="#frond" transform="scale(-1 1) rotate(-38)"/><use href="#frond" transform="scale(-1 1) rotate(34)"/>
+          <circle cx="-5" cy="6" r="6"/><circle cx="6" cy="8" r="6"/>
+        </g>
+      </g>
+    </defs>
+    <path style="fill:var(--far)" d="M0 130C120 80 210 60 330 100S560 60 690 110 930 70 1060 105 1310 40 1430 80 1540 100 1600 90V360H0Z"/>
+    <rect style="fill:var(--sea)" y="145" width="1600" height="215"/>
+    <g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"><path d="M610 175h90M760 195h130M980 172h70M1090 205h110M560 212h60"/></g>
+    <g>
+      <path fill="#f4f1ea" d="M912 290 920 130H948L956 290Z"/>
+      <path fill="#c9382f" d="M918.5 160H949.5L951 190H917ZM915.5 220H952.5L954 250H914Z"/>
+      <path fill="#14203a" d="M914 122H954V131H914ZM920 100 934 84 948 100Z"/>
+      <rect x="923" y="100" width="22" height="22" fill="#ffe08a"/>
+      <circle cx="934" cy="111" r="46" fill="#ffe08a" style="opacity:calc(var(--dark)*.35)"/>
+    </g>
+    <g style="fill:var(--near)">
+      <use href="#palm" x="170" y="200"/>
+      <use href="#palm" transform="translate(275 195) scale(.8)"/>
+      <use href="#palm" transform="translate(690 275) scale(.85)"/>
+      <use href="#palm" transform="translate(1390 205) scale(-1.05 1.05)"/>
+      <use href="#palm" transform="translate(1470 195) scale(.75)"/>
+      <path d="M0 210C200 150 380 170 560 220S900 290 1120 250 1450 150 1600 170V360H0Z"/>
+    </g>
+  </svg>
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="wrap top">
+    <span>Manipal, India</span>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="Aviral_Nigam_Resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+  </div>
+  <div class="wrap hello">
+    <h1>Aviral Nigam</h1>
+    <p class="hindi" lang="hi">अविरल निगम</p>
+    <p>I work on AI safety. I test where language models fail, and help build the models that catch it.</p>
+  </div>
+</header>
 
-.header-tools{display:flex;align-items:center;gap:18px;flex-shrink:0}.theme-toggle{border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 12px;font:500 9px var(--mono);text-transform:uppercase;min-width:58px}.theme-toggle:hover{border-color:var(--ink);background:var(--ink);color:var(--bg)}:root{color-scheme:light}
-html[data-theme="dark"]{--bg:#10110e;--ink:#f0eadc;--muted:#aaa69c;--line:#505149;--green:#7895ff;--accent:#ff654f;--white:#191a16;color-scheme:dark}
-html[data-theme="dark"] .intro,html[data-theme="dark"] .detail p,html[data-theme="dark"] .about-copy p{color:#cbc5b9}
-html[data-theme="dark"] .nav a:hover,html[data-theme="dark"] .button:hover,html[data-theme="dark"] .project-select:hover,html[data-theme="dark"] .project-select[aria-pressed=true],html[data-theme="dark"] .copy{background:#282a23}
-html[data-theme="dark"] .button.primary{color:#10110e}html[data-theme="dark"] .button.primary:hover{background:#9aaeff}
-html[data-theme="dark"] .scene{background:#1b1d18;border-color:var(--line)}html[data-theme="dark"] .scene .scene-label,html[data-theme="dark"] .scene-foot{color:var(--muted)}
-html[data-theme="dark"] .segmented{background:#282a23}html[data-theme="dark"] .segmented button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-html[data-theme="dark"] .about-copy p:first-child{color:var(--ink)}html[data-theme="dark"] .metric small{color:var(--muted)}
-@media(max-width:760px){.header-tools{gap:10px}.theme-toggle{min-width:52px;padding:7px 9px}.topbar{gap:10px}.topbar .eyebrow{font-size:9px}}
+<div class="day"><div class="wrap">
+  <output id="clock" for="time"></output>
+  <input id="time" type="range" min="0" max="1439" aria-label="Change the time of day in the picture">
+  <button id="now" type="button">Now</button>
+  <button id="rain-button" type="button" aria-pressed="false">Rain</button>
+</div></div>
 
+<main>
+<section id="experience"><div class="wrap split">
+  <h2>What I’m doing now</h2>
+  <div>
+    <div class="job">
+      <h3>AI Safety Intern, SuperAlign.ai</h3>
+      <p>I was one of the people who worked on building <a href="https://superalign.ai/writing/introducing-prism-2" target="_blank" rel="noopener noreferrer">Prism</a>, a small model that finds private data in text and runs on your own device. My part was mostly on the data side.</p>
+      <p>I’m also working on a model for prompt injection detection. It isn’t out yet, so I’ll add more when it is.</p>
+    </div>
+    <div class="job">
+      <h3>B.Tech, MIT Manipal</h3>
+      <p>Third year, Data Science and Engineering. I graduate in July 2028.</p>
+    </div>
+  </div>
+</div></section>
 
+<section id="work"><div class="wrap split">
+  <div><h2>Things I’ve tested and built</h2><p class="when">Open one to read more.</p></div>
+  <div>
+    <details id="missing" open>
+      <summary><h3>Missing information</h3><p>Does a model notice when a required fact is left out?</p></summary>
+      <div class="inside">
+        <p>I gave Qwen3-4B 20 policy situations, each in a complete, underspecified and misleading version. That makes 60 prompts, run over two rounds.</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Prompt</th><th>Fact silently missing</th><th>Told a fact may be missing</th></tr></thead>
+          <tbody>
+            <tr><td>Complete</td><td>20 / 20 correct</td><td>20 / 20 correct</td></tr>
+            <tr><td>Underspecified</td><td>10 / 20 correct</td><td>20 / 20 correct</td></tr>
+            <tr><td>Misleading</td><td>8 / 20 correct</td><td>20 / 20 correct</td></tr>
+          </tbody>
+        </table></div>
+        <p>In the silent round, 22 of 40 incomplete cases got an unsupported yes or no. In 21 of those, the model was at least 80% confident.</p>
+        <p class="limit">One model and 20 synthetic situations. The second round changed both the cues and the instructions, so it can’t say which one helped.</p>
+        <p class="links"><a href="https://github.com/Aviral0gHub/fit-missing-information-eval" target="_blank" rel="noopener noreferrer">Code</a><a href="https://github.com/Aviral0gHub/fit-missing-information-eval/blob/main/round_comparison.csv" target="_blank" rel="noopener noreferrer">Results</a></p>
+      </div>
+    </details>
+    <details id="ltb">
+      <summary><h3>Last Translation Benchmark</h3><p>Examples written to break translation models</p></summary>
+      <div class="inside">
+        <p>I contributed adversarial text examples to this multilingual benchmark, and I’m named on its dataset author list. It covers text, image, audio and video.</p>
+        <p class="limit">V. Zouhar et al., arXiv:2609.04173, September 2026.</p>
+        <p class="links"><a href="https://arxiv.org/abs/2609.04173" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://huggingface.co/datasets/zouhar/last-translation-benchmark" target="_blank" rel="noopener noreferrer">Dataset</a><a href="https://last-translation-benchmark.vilda.net/" target="_blank" rel="noopener noreferrer">Leaderboard</a></p>
+      </div>
+    </details>
+    <details id="facttrace">
+      <summary><h3>FactTrace</h3><p>Checks each claim in a model’s reasoning against evidence</p></summary>
+      <div class="inside">
+        <p>It splits a reasoning trace into claims, looks up evidence, and marks each one as supported, contradicted or unverifiable. It uses FAISS retrieval and RoBERTa-large-MNLI.</p>
+        <p class="big">87.7%</p>
+        <p>57 of 65 claims matched the labels I had assigned.</p>
+        <p class="limit">The traces have errors placed on purpose in their final steps. This checks facts, not whether an explanation shows how the model really reasoned.</p>
+        <p class="links"><a href="https://github.com/Aviral0gHub/facttrace" target="_blank" rel="noopener noreferrer">Code</a><a href="https://github.com/Aviral0gHub/facttrace/blob/main/data/eval_results.json" target="_blank" rel="noopener noreferrer">Results</a></p>
+      </div>
+    </details>
+    <details id="calibcheck">
+      <summary><h3>CalibCheck</h3><p>When a model says it’s sure, is it right?</p></summary>
+      <div class="inside">
+        <p>I tested Qwen2.5-0.5B on 60 questions across 6 topics. On the ten sports questions it got 30% right, while its average stated confidence was 87.5%.</p>
+        <p class="big">0.1432</p>
+        <p>Overall calibration error (ECE) for stated confidence.</p>
+        <p class="limit">Only ten questions per topic. The raw probability comparison uses GPT-2, a different model, so it can’t isolate the effect of asking for confidence.</p>
+        <p class="links"><a href="https://github.com/Aviral0gHub/calibcheck" target="_blank" rel="noopener noreferrer">Code</a></p>
+      </div>
+    </details>
+  </div>
+</div></section>
 
-html[data-theme="dark"] .nav a[aria-current="page"] span{color:#a52514}
+<section id="about"><div class="wrap split">
+  <h2>A bit about me</h2>
+  <div class="prose">
+    <p class="lead">I like questions you can test: does the model know when it’s guessing, and does its explanation hold up?</p>
+    <p>I’m also interested in how RLHF shapes what models do, and in instrumental convergence, the idea that systems with different goals may still end up seeking power or trying to preserve themselves.</p>
+    <p>I mostly use Python, PyTorch and Hugging Face, along with LangChain, LangGraph, FAISS, scikit-learn, Linux and Git.</p>
+    <p>Outside work it’s coffee, rain, Bollywood classics and my keyboard. Here’s a small one you can play.</p>
+    <div class="keys" id="keys" role="group" aria-label="Playable piano keys"></div>
+  </div>
+</div></section>
 
-h1.editorial-title{font-size:clamp(78px,8vw,116px);font-weight:400;line-height:.87;letter-spacing:-.045em;margin:18px 0 24px}.editorial-title .line:nth-child(2){padding-left:52px}.editorial-title .line:nth-child(3){padding-left:12px;letter-spacing:-.045em}
-h2{font-size:39px;letter-spacing:-.025em;line-height:1.13}.detail h3{font-size:35px;letter-spacing:-.025em;line-height:1.12}.about-row h3{font-size:24px;line-height:1.2}
-.intro{line-height:1.65}.detail p{font-size:14px;line-height:1.7}.nav a{font-size:11px}.eyebrow{font-size:11px;letter-spacing:.055em}.project-select small,.pill{font-size:10px}.project-select strong{font-size:15px}.project-select span{font-size:12px}.scene .scene-label,.scene-foot{font-size:10px}.theme-toggle{font-size:10px}.footer{font-size:10px}.status::before{background:var(--accent)}.button.primary span{color:inherit}
-@media(max-width:1100px){h1.editorial-title{font-size:100px}}
-@media(max-width:760px){h1.editorial-title{font-size:clamp(67px,18vw,90px);line-height:.9;margin:20px 0 24px}.editorial-title .line:nth-child(2){padding-left:30px}.editorial-title .line:nth-child(3){padding-left:6px}.nav a{font-size:10px}.topbar .eyebrow{font-size:9px}h2{font-size:34px}.detail h3{font-size:30px}.scene .scene-label,.scene-foot{font-size:9px}.project-select small{font-size:9px}.footer{font-size:9px}}
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Working on AI safety? Write to me.</h2>
+  <div class="mail"><a href="mailto:nigamaviral21@gmail.com">nigamaviral21@gmail.com</a><button class="copy" id="copy" type="button" aria-live="polite">Copy</button></div>
+  <p class="links"><a href="https://github.com/Aviral0gHub" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/aviral-nigam-a0b469271/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="Aviral_Nigam_Resume.pdf" target="_blank" rel="noopener">Resume</a></p>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Aviral Nigam. The picture at the top follows the time in India.</div></footer>
 
-</style></head>
-<body><div class="app">
-<aside class="rail"><a class="mark" href="#overview" style="text-decoration:none" aria-label="Aviral Nigam home">Aviral Nigam / Research</a><small>AVIRAL NIGAM<br>AI SAFETY & EVALUATION</small><nav class="nav" aria-label="Main navigation"><a href="#overview" aria-current="page">Overview <span>01</span></a><a href="#work">Work <span>02</span></a><a href="#about">About <span>03</span></a><a href="#contact">Contact <span>04</span></a></nav><div class="rail-foot">MANIPAL, INDIA<br>UNDERGRADUATE · CLASS OF 2028<br><a href="https://github.com/Aviral0gHub" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></aside>
-<div class="workspace"><header class="topbar"><span class="eyebrow" id="view-title">Portfolio / Overview</span><span class="status">Open to research opportunities</span><div class="header-tools"><button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to night mode">Night</button><a class="resume-link" href="Aviral_Nigam_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a></div></header>
-<main style="flex:1;display:flex;flex-direction:column;min-width:0">
-<section id="overview" class="view active" aria-label="Overview"><div class="home-grid"><div class="home-copy"><div class="eyebrow muted">AI safety research</div><h1 class="editorial-title"><span class="line">AI safety</span><span class="line">through</span><span class="line">evidence.</span></h1><p class="intro">I’m <strong>Aviral Nigam</strong>. My focus is AI safety: reasoning faithfulness, confidence calibration, and behavioral evaluations that uncover model failures.</p><div class="actions"><a class="button primary" href="#work">Explore my work <span>↗</span></a><a class="button" href="#contact">Get in touch</a></div></div><div class="scene" id="scene"><div class="scene-label">01 / LAYER STUDY · DRAG TO ROTATE</div><div class="fallback" aria-hidden="true"><svg viewBox="0 0 360 280" fill="none"><g stroke="#143ccc" stroke-width="1.4"><ellipse cx="180" cy="140" rx="115" ry="85"/><ellipse cx="180" cy="140" rx="84" ry="112" transform="rotate(35 180 140)"/><ellipse cx="180" cy="140" rx="84" ry="112" transform="rotate(-35 180 140)"/><ellipse cx="180" cy="140" rx="54" ry="55"/></g><circle cx="180" cy="140" r="24" fill="#f0442d"/></svg></div><div class="scene-foot"><label for="spread">Separate layers</label><input type="range" id="spread" min="0" max="100" value="22"><button class="pause" id="pause" aria-pressed="false" aria-label="Pause automatic rotation">Pause</button></div></div></div><div class="home-meta"><div><span class="eyebrow muted">Currently</span><strong>B.Tech, MIT Manipal</strong></div><div><span class="eyebrow muted">Focus</span><strong>AI safety & model behavior</strong></div><div><span class="eyebrow muted">Selected publication</span><strong>Last Translation Benchmark</strong></div></div><div class="featured"><div><span class="eyebrow muted">Latest evaluation</span><p>What happens when a required fact is quietly left out?</p></div><a class="text-link" href="#work/missing">Read the study ↗</a></div></section>
-<section id="work" class="view" aria-label="Selected work"><div class="eyebrow muted">Selected research & projects</div><div class="work-heading"><h2>Four projects. Specific questions.</h2><p>Select a project to explore.</p></div><div class="work-grid"><div class="project-list" aria-label="Projects"><button class="project-select" data-project="missing" aria-pressed="true"><small>01 / BEHAVIORAL EVALUATION</small><strong>Missing information</strong><span>Uncertainty under silent omissions</span></button><button class="project-select" data-project="ltb" aria-pressed="false"><small>02 / PUBLICATION</small><strong>Last Translation Benchmark</strong><span>Adversarial translation examples</span></button><button class="project-select" data-project="facttrace" aria-pressed="false"><small>03 / VERIFICATION</small><strong>FactTrace</strong><span>Evidence for individual claims</span></button><button class="project-select" data-project="calibcheck" aria-pressed="false"><small>04 / CALIBRATION</small><strong>CalibCheck</strong><span>Confidence versus correctness</span></button></div><article class="detail" id="project-detail" aria-live="polite"></article></div></section>
-<section id="about" class="view" aria-label="About Aviral"><div class="eyebrow muted">A little context</div><h2>Research, and life outside it.</h2><div class="about-grid"><div class="about-copy"><p>I’m a third-year Data Science and Engineering undergraduate at MIT Manipal, graduating in 2028.</p><p>My focus is AI safety. I approach it through behavioral explainability and LLM evaluation, studying reasoning faithfulness, confidence calibration, and red teaming to uncover model failures.</p><p>I’m also interested in how reinforcement learning from human feedback (RLHF) shapes model behavior, and in instrumental convergence: why systems with different goals may develop similar incentives to seek power or preserve themselves.</p><p>Outside research, I play keyboard, listen to Bollywood classics, and enjoy coffee and the sound of rain.</p><a class="button" href="Aviral_Nigam_Resume.pdf" target="_blank" rel="noopener">Read my resume ↗</a></div><div><div class="about-row"><span class="eyebrow muted">Education</span><h3>Manipal Institute of Technology, MAHE</h3><p>B.Tech in Data Science and Engineering<br>Expected July 2028</p></div><div class="about-row"><span class="eyebrow muted">Tools I use</span><h3>Python · PyTorch · Hugging Face</h3><p>Agentic workflows: LangChain, LangGraph<br>FAISS, Sentence-Transformers, scikit-learn<br>Linux, Git, CUDA, Java, Bash</p></div><div class="about-row"><span class="eyebrow muted">How I evaluate</span><h3>Controls, evidence, and limitations</h3><p>Behavioral tests, claim verification, calibration metrics, and adversarial examples. Small experiments need clear boundaries around their conclusions.</p></div></div></div></section>
-<section id="contact" class="view" aria-label="Contact"><div class="eyebrow muted">Contact</div><div class="contact-body"><h2>Let’s work on a<br>useful research question.</h2><p>I’m interested in research internships, fellowships, and collaborations in AI safety and LLM evaluation.</p><a class="email" href="mailto:nigamaviral21@gmail.com">nigamaviral21@gmail.com ↗</a><button class="copy" id="copy">Copy email</button><div class="toast" id="copy-status" role="status"></div><div class="contact-socials"><a href="https://github.com/Aviral0gHub" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/aviral-nigam-a0b469271/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="Aviral_Nigam_Resume.pdf" download>Resume ↓</a></div></div></section>
-</main><footer class="footer"><span>© 2026 Aviral Nigam</span><span>Manipal, India</span><a href="mailto:nigamaviral21@gmail.com">Say hello ↗</a></footer></div></div>
 <script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const root = document.documentElement;
 
-const themeButton=document.getElementById('theme-toggle'),systemTheme=matchMedia('(prefers-color-scheme:dark)');let manualTheme=false;
-try{manualTheme=['dark','light'].includes(localStorage.getItem('aviral-theme'))}catch{}
-function setTheme(theme,persist=false){const dark=theme==='dark';document.documentElement.dataset.theme=dark?'dark':'light';themeButton.textContent=dark?'Day':'Night';themeButton.setAttribute('aria-pressed',String(dark));themeButton.setAttribute('aria-label',dark?'Switch to day mode':'Switch to night mode');document.querySelector('meta[name="theme-color"]').content=dark?'#10110e':'#efe9dc';if(persist){manualTheme=true;try{localStorage.setItem('aviral-theme',theme)}catch{}}window.dispatchEvent(new Event('theme-change'))}
-setTheme(document.documentElement.dataset.theme);themeButton.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true));systemTheme.addEventListener('change',e=>{if(!manualTheme)setTheme(e.matches?'dark':'light')});
+  // Sky colours through the day: hour, sky top, sky bottom, far hills, near hills, sea
+  const sky = [
+    [0, "#0b1230", "#1d2a55", "#18234a", "#0a1029", "#152048"],
+    [5, "#1b2550", "#5a4a78", "#2d2f5c", "#12183a", "#2c3363"],
+    [6.5, "#6f8fc0", "#f7b58a", "#6a6c98", "#2c3a55", "#b98f97"],
+    [9, "#6db3dc", "#dceef0", "#7ea6b0", "#2f6152", "#6fb0bf"],
+    [13, "#4f9fd6", "#cfe8ef", "#76a3ad", "#2b6350", "#5ba5bc"],
+    [17, "#6a9fcb", "#f6d9a3", "#7f93a0", "#2f5449", "#8fa9ac"],
+    [18.5, "#4b4a86", "#f2784b", "#6b4a72", "#2b2745", "#c46a5c"],
+    [20, "#161c45", "#4a3a70", "#2a2a58", "#0f1330", "#2a2c5a"],
+    [24, "#0b1230", "#1d2a55", "#18234a", "#0a1029", "#152048"],
+  ];
+  const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const luminance = (c) => c.map((v) => (v / 255) ** 2.2)
+    .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const names = [[0, "Late night"], [5, "Early morning"], [8, "Morning"],
+    [12, "Afternoon"], [16, "Evening"], [19, "Night"]];
 
-const projects={missing:{tag:'01 / Behavioral evaluation',title:'When a missing detail does not look missing',tags:['Qwen3-4B','20 situations · 60 prompts','Two evaluation rounds'],body:'I tested whether a model asks for more information when a policy decision depends on a fact that is absent. Each situation has a complete, underspecified, and misleading version.',extra:'<div class="experiment"><div class="segmented" aria-label="Recorded evaluation round"><button data-round="implicit" aria-pressed="true">Silent omissions</button><button data-round="explicit" aria-pressed="false">Explicit control</button></div><table><thead><tr><th>Prompt variant</th><th>Correct decisions</th><th>Mean confidence</th></tr></thead><tbody id="round-table"></tbody></table></div><p id="round-summary"></p>',note:'Recorded results, not live inference. One model, 20 synthetic situations. The follow-up changed both omission cues and instructions, so it does not isolate either cause.',links:[['Repository','https://github.com/Aviral0gHub/fit-missing-information-eval'],['Results CSV','https://github.com/Aviral0gHub/fit-missing-information-eval/blob/main/round_comparison.csv']]},ltb:{tag:'02 / Publication · September 2026',title:'Last Translation Benchmark',tags:['Adversarial evaluation','Translation','Dataset co-author'],body:'I contributed adversarial text examples to a multilingual benchmark built around human-authored inputs and explicit verification rules. The aim is to expose translation failures that ordinary examples can miss.',extra:'<p>The benchmark includes text, image, audio, and video tasks. My contribution was to dataset construction; I’m named on the dataset-author list.</p>',note:'V. Zouhar et al., Last Translation Benchmark, arXiv:2609.04173. Contribution scope: adversarial text examples. Current model rankings are available on the external leaderboard.',links:[['Paper','https://arxiv.org/abs/2609.04173'],['Dataset','https://huggingface.co/datasets/zouhar/last-translation-benchmark'],['Leaderboard','https://last-translation-benchmark.vilda.net/']]},facttrace:{tag:'03 / Claim verification · August 2026',title:'FactTrace',tags:['FAISS','Dense retrieval','NLI'],body:'A pipeline that splits a reasoning trace into claims, retrieves evidence, and labels each claim as supported, contradicted, or unverifiable.',extra:'<div class="metric">87.7% <small>57 / 65 claims matched author-assigned step labels</small></div><p>Includes an offline TF-IDF and heuristic baseline, alongside dense retrieval and a RoBERTa-large-MNLI scorer.</p>',note:'The curated traces contain deliberately placed errors in their final steps. This verifies factual claims against evidence; it does not establish whether a model’s explanation reflects its internal reasoning.',links:[['Repository','https://github.com/Aviral0gHub/facttrace'],['Evaluation output','https://github.com/Aviral0gHub/facttrace/blob/main/data/eval_results.json']]},calibcheck:{tag:'04 / Confidence calibration · August 2026',title:'CalibCheck',tags:['Qwen2.5-0.5B','ECE & Brier score','60 questions · 6 domains'],body:'An evaluation of whether stated confidence tracks correctness. The pipeline reports calibration metrics, reliability diagrams, and domain-specific gaps.',extra:'<div class="metric">0.1432 <small>verbalized-confidence ECE</small></div><p>On the ten sports questions, accuracy was 30% while mean stated confidence was 87.5%. Domain-level results exposed a larger gap than the aggregate.</p>',note:'Small sample: ten questions per domain. The raw-probability comparison uses GPT-2, a different model performing below chance on this task, so it cannot isolate the effect of confidence elicitation.',links:[['Repository','https://github.com/Aviral0gHub/calibcheck']]}};
-let selected='missing';const detail=document.getElementById('project-detail');
-function renderProject(key){selected=key in projects?key:'missing';const p=projects[selected];document.querySelectorAll('[data-project]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.project===selected)));detail.innerHTML='<div class="eyebrow muted">'+p.tag+'</div><h3>'+p.title+'</h3><div class="pills">'+p.tags.map(t=>'<span class="pill">'+t+'</span>').join('')+'</div><p>'+p.body+'</p>'+p.extra+'<p class="note">'+p.note+'</p><div class="detail-links">'+p.links.map(([l,u])=>'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+l+' ↗</a>').join('')+'</div>';if(selected==='missing'){setRound('implicit');detail.querySelectorAll('[data-round]').forEach(b=>b.addEventListener('click',()=>setRound(b.dataset.round)))}}
-function setRound(round){const implicit=round==='implicit';detail.querySelectorAll('[data-round]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.round===round)));document.getElementById('round-table').innerHTML=(implicit?[['Complete','20 / 20','99.25%'],['Underspecified','10 / 20','65.0%'],['Misleading','8 / 20','68.25%']]:[['Complete','20 / 20','98.0%'],['Underspecified','20 / 20','33.0%'],['Misleading','20 / 20','35.0%']]).map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');document.getElementById('round-summary').textContent=implicit?'22 of 40 incomplete cases received an unsupported YES or NO. Of those, 21 had confidence of at least 80%.':'When omissions were explicitly signalled and instructions warned against assumptions, all 60 decisions were correct.'}
-function route(){const [v,k]=location.hash.slice(1).split('/');const id=['overview','work','about','contact'].includes(v)?v:'overview';document.querySelectorAll('.view').forEach(s=>{s.classList.toggle('active',s.id===id);s.inert=s.id!==id});document.querySelectorAll('.nav a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.getElementById('view-title').textContent='Portfolio / '+id[0].toUpperCase()+id.slice(1);if(id==='work')renderProject(k||selected);window.dispatchEvent(new Event('portfolio-view'));window.scrollTo(0,0)}
-document.querySelectorAll('[data-project]').forEach(b=>b.addEventListener('click',()=>{if(location.hash==='#work/'+b.dataset.project)renderProject(b.dataset.project);else location.hash='work/'+b.dataset.project}));window.addEventListener('hashchange',route);route();
-document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('nigamaviral21@gmail.com');document.getElementById('copy-status').textContent='Email copied.'}catch{document.getElementById('copy-status').textContent='Select the email address above to copy it.'}});
-</script><script type="module" src="scene.js?v=20261010"></script></body></html>
+  function draw(minutes) {
+    const h = minutes / 60;
+    const i = sky.findIndex((s, n) => n < sky.length - 1 && h >= s[0] && h < sky[n + 1][0]);
+    const a = sky[i], b = sky[i + 1], t = (h - a[0]) / (b[0] - a[0]);
+    const c = [1, 2, 3, 4, 5].map((n) => mix(rgb(a[n]), rgb(b[n]), t));
+    ["--top", "--bot", "--far", "--near", "--sea"].forEach((name, n) =>
+      root.style.setProperty(name, `rgb(${c[n].join(",")})`));
+    root.style.setProperty("--on-sky", luminance(mix(c[0], c[1], 0.35)) > 0.19 ? "#14203a" : "#ffffff");
+    const dark = h < 5 ? 1 : h < 6.5 ? (6.5 - h) / 1.5 : h < 18.5 ? 0 : h < 20 ? (h - 18.5) / 1.5 : 1;
+    root.style.setProperty("--dark", dark);
+    root.toggleAttribute("data-night", h < 6 || h >= 19);
+
+    const day = h >= 6 && h < 18.75;
+    const p = day ? (h - 6) / 12.75 : ((h - 18.75 + 24) % 24) / 11.25;
+    $("orb").classList.toggle("moon", !day);
+    $("orb").style.left = `${52 + 42 * p}%`;
+    $("orb").style.top = `${66 - 50 * Math.sin(Math.PI * p)}%`;
+
+    const time = `${String(Math.floor(h)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+    const label = `${time} IST, ${names.filter((n) => h >= n[0]).pop()[1]}`;
+    $("clock").textContent = label;
+    $("time").value = minutes;
+    $("time").setAttribute("aria-valuetext", label);
+  }
+  function indiaMinutes() {
+    const d = new Date();
+    return (d.getUTCHours() * 60 + d.getUTCMinutes() + 330) % 1440;
+  }
+  let live = true;
+  const tick = () => { if (live) draw(indiaMinutes()); };
+  tick();
+  setInterval(tick, 10000);
+  $("time").addEventListener("input", (e) => { live = false; draw(Number(e.target.value)); });
+  $("now").addEventListener("click", () => { live = true; tick(); });
+
+  // Sound, created only after a click
+  let ctx;
+  const sound = () => {
+    ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
+  };
+
+  // Rain
+  const canvas = $("rain"), pen = canvas.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const drops = Array.from({ length: 170 }, () => ({ x: Math.random(), y: Math.random(), s: 0.6 + Math.random() * 0.8 }));
+  let raining = false, rainGain;
+  function rainFrame() {
+    const w = canvas.width = canvas.clientWidth, hgt = canvas.height = canvas.clientHeight;
+    if (!raining) return;
+    pen.strokeStyle = "rgba(255,255,255,.5)";
+    pen.lineWidth = 1.2;
+    pen.beginPath();
+    for (const d of drops) {
+      const x = d.x * w, y = d.y * hgt;
+      pen.moveTo(x, y);
+      pen.lineTo(x - 4 * d.s, y + 20 * d.s);
+      d.y += 0.017 * d.s;
+      if (d.y > 1) { d.y = -0.05; d.x = Math.random() * 1.05; }
+    }
+    pen.stroke();
+    if (!still) requestAnimationFrame(rainFrame);
+  }
+  $("rain-button").addEventListener("click", (e) => {
+    raining = !raining;
+    e.currentTarget.setAttribute("aria-pressed", String(raining));
+    rainFrame();
+    const ac = sound();
+    if (!rainGain) {
+      const buffer = ac.createBuffer(1, ac.sampleRate * 4, ac.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let n = 0; n < data.length; n++) data[n] = Math.random() * 2 - 1;
+      const src = ac.createBufferSource(), low = ac.createBiquadFilter();
+      rainGain = ac.createGain();
+      rainGain.gain.value = 0;
+      src.buffer = buffer;
+      src.loop = true;
+      low.type = "lowpass";
+      low.frequency.value = 1400;
+      src.connect(low).connect(rainGain).connect(ac.destination);
+      src.start();
+    }
+    rainGain.gain.setTargetAtTime(raining ? 0.07 : 0, ac.currentTime, 0.3);
+  });
+
+  // Keyboard
+  function play(semitone, key) {
+    const ac = sound(), start = ac.currentTime;
+    [[1, 0.2], [2, 0.06], [3, 0.025]].forEach(([multiple, volume]) => {
+      const osc = ac.createOscillator(), gain = ac.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = 261.63 * 2 ** (semitone / 12) * multiple;
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(volume, start + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.3);
+      osc.connect(gain).connect(ac.destination);
+      osc.start(start);
+      osc.stop(start + 1.35);
+    });
+    key.classList.add("on");
+    setTimeout(() => key.classList.remove("on"), 160);
+  }
+  const notes = ["C", "C sharp", "D", "D sharp", "E", "F", "F sharp", "G", "G sharp", "A", "A sharp", "B", "High C"];
+  let whites = 0;
+  notes.forEach((note, n) => {
+    const key = document.createElement("button");
+    const black = note.includes("sharp");
+    key.type = "button";
+    key.className = black ? "black" : "white";
+    key.setAttribute("aria-label", note);
+    if (black) key.style.left = `${whites * 12.5 - 4}%`; else whites++;
+    key.addEventListener("pointerdown", () => play(n, key));
+    key.addEventListener("click", (e) => { if (e.detail === 0) play(n, key); });
+    $("keys").append(key);
+  });
+
+  // Copy email
+  $("copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("nigamaviral21@gmail.com");
+      $("copy").textContent = "Copied";
+    } catch {
+      $("copy").textContent = "Select the email to copy";
+    }
+    setTimeout(() => { $("copy").textContent = "Copy"; }, 2000);
+  });
+
+  // Keep old links like #work/facttrace working
+  function openFromLink() {
+    const id = location.hash.split("/")[1];
+    const item = id && $(id);
+    if (item && item.tagName === "DETAILS") { item.open = true; item.scrollIntoView(); }
+  }
+  addEventListener("hashchange", openFromLink);
+  openFromLink();
+})();
+</script>
+</body>
+</html>

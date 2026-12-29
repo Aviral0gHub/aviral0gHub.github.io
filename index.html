@@ -1,182 +1,512 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Aviral Nigam works on AI safety and LLM evaluation. AI Safety Intern at SuperAlign.ai, student at MIT Manipal."><meta name="theme-color" content="#efe9dc"><title>Aviral Nigam | AI safety & evaluation</title><link rel="stylesheet" href="vendor/fonts.css?v=20261010"><script>(()=>{let saved;try{saved=localStorage.getItem("aviral-theme")}catch{}document.documentElement.dataset.theme=(saved==="dark"||saved==="light")?saved:(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Aviral Nigam builds models that keep AI safe. Core team behind Prism 2 at SuperAlign, student at MIT Manipal.">
+<meta name="theme-color" content="#f7f4ed">
+<title>Aviral Nigam | AI safety & evaluation</title>
+<link rel="stylesheet" href="vendor/fonts.css?v=20261010">
+<script>(()=>{let s;try{s=localStorage.getItem("aviral-theme")}catch{}document.documentElement.dataset.theme=(s==="dark"||s==="light")?s:(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")})()</script>
 <style>
-:root{--bg:#efe9dc;--ink:#11110f;--muted:#5b5852;--line:#bdb6a8;--green:#143ccc;--accent:#f0442d;--white:#f7f2e8;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font-family:"Inter",Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}button,a,input{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}a{color:inherit;text-underline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:5px}button:disabled{cursor:default;opacity:.45}.app{min-height:100svh;display:grid;grid-template-columns:208px 1fr}.rail{padding:36px 26px;background:#203c30;color:#eef3eb;display:flex;flex-direction:column;position:sticky;top:0;height:100svh}.mark{font:500 25px Georgia,serif;letter-spacing:-1px}.nav{display:grid;gap:7px;margin-top:78px}.nav a{display:flex;justify-content:space-between;text-decoration:none;padding:13px 12px;border:1px solid transparent;border-radius:4px;font-size:13px;color:#b8c9bd}.nav a:hover{background:#294a3a;color:white}.nav a[aria-current=page]{background:var(--accent);color:#233c2b}.nav span{font:10px var(--mono);opacity:.65}.workspace{padding:0 48px;max-width:1440px;width:100%;margin:0 auto;display:flex;flex-direction:column;min-width:0}.topbar{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}.eyebrow{font:10px/1.7 var(--mono);letter-spacing:.08em;text-transform:uppercase}.topbar .status{font-size:11px;color:var(--muted)}.status::before{content:'';display:inline-block;width:6px;height:6px;background:#527953;border-radius:50%;margin-right:8px}.resume-link{font-size:12px;text-decoration:none}.resume-link:hover{text-decoration:underline}.view{display:none;padding:36px 0 24px;flex:1}.view.active{display:block;animation:appear .25s ease-out}@keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}h1,h2,h3,p{margin:0}h1{font-size:clamp(52px,6vw,86px);font-weight:400;line-height:1.03;letter-spacing:-.075em;margin:20px 0 20px}h1 span{display:block;font-family:Georgia,serif;font-style:italic;letter-spacing:-.055em}h2{font-size:36px;font-weight:400;letter-spacing:-.05em;margin:12px 0 18px}h3{font-size:22px;font-weight:400;letter-spacing:-.025em}.muted{color:var(--muted)}.intro{font-size:18px;line-height:1.55;max-width:420px;color:#4e6054}.home-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:34px;align-items:center}.home-copy{padding:10px 0 22px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.button{display:inline-flex;align-items:center;justify-content:center;gap:18px;text-decoration:none;font-size:12px;border:1px solid var(--line);padding:13px 18px;border-radius:4px;background:transparent;color:var(--ink)}.button:hover{border-color:var(--green);background:#e8ecdf}.button.primary{background:var(--green);border-color:var(--green);color:white}.button.primary:hover{background:#194330}.scene{height:400px;position:relative;border-radius:5px;overflow:hidden;background:#e7ebe0;border:1px solid #d7dfcf;touch-action:pan-y}.scene canvas{display:block;width:100%;height:100%;position:relative;z-index:1;touch-action:pan-y;cursor:grab}.scene canvas:active{cursor:grabbing}.scene .scene-label{position:absolute;top:20px;left:20px;z-index:2;font:9px var(--mono);letter-spacing:.05em;color:#48604e}.scene-foot{position:absolute;bottom:18px;left:20px;right:20px;z-index:2;display:flex;align-items:center;gap:14px;color:#4e6354;font:9px var(--mono)}.scene-foot label{white-space:nowrap}.scene-foot input{width:100%;accent-color:var(--green)}.pause{background:#f3f5ec;border:1px solid #bac7b6;border-radius:3px;padding:6px 9px;color:#3f5646;font:9px var(--mono)}.fallback{position:absolute;inset:50px 45px 60px;display:grid;place-items:center}.fallback svg{width:100%;height:100%;opacity:.7}.scene.live .fallback{display:none}.home-meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:32px;padding:23px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.home-meta strong{display:block;font-size:13px;font-weight:400;margin-top:7px}.featured{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0}.featured p{font-size:13px;margin-top:7px;line-height:1.5;color:var(--muted)}.text-link{font-size:12px;text-decoration:none;white-space:nowrap}.text-link:hover{text-decoration:underline}.footer{padding:17px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;color:var(--muted);font:10px var(--mono)}.footer a{text-decoration:none}.work-heading{display:flex;align-items:baseline;justify-content:space-between}.work-heading p{font-size:12px;color:var(--muted)}.work-grid{display:grid;grid-template-columns:245px 1fr;gap:30px;margin-top:20px}.project-list{display:grid;gap:4px;align-content:start}.project-select{background:none;border:1px solid transparent;border-top:1px solid var(--line);padding:18px 14px;text-align:left;color:var(--ink);border-radius:4px}.project-select:hover{background:#e8ece3}.project-select[aria-pressed=true]{background:#e2e9da;border-color:#c7d4bc}.project-select small{display:block;font:9px var(--mono);color:var(--muted);margin-bottom:7px}.project-select strong{display:block;font-size:14px;font-weight:400;line-height:1.4}.project-select span{display:block;font-size:11px;color:var(--muted);margin-top:6px}.detail{padding:24px 28px;background:var(--white);border:1px solid var(--line);border-radius:5px;min-height:465px}.detail h3{font-size:29px;line-height:1.1;margin:12px 0 17px;max-width:500px}.detail p{font-size:13px;line-height:1.7;max-width:650px;color:#546258;margin-bottom:16px}.pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px}.pill{font:9px var(--mono);border:1px solid var(--line);padding:6px 8px;border-radius:3px}.experiment{margin:20px 0 15px}.segmented{display:inline-flex;gap:3px;padding:3px;background:#ecf0e8;border-radius:4px;margin-bottom:12px}.segmented button{border:0;background:none;padding:8px 11px;color:var(--muted);font-size:11px;border-radius:3px}.segmented button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #233c2b15}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px 4px;line-height:1.3}th{font:9px var(--mono);color:var(--muted);font-weight:400}td:not(:first-child),th:not(:first-child){text-align:right}.note{font-size:11px!important;line-height:1.65!important;color:#788076!important;border-left:2px solid #cbd5be;padding-left:12px}.detail-links{display:flex;gap:22px;margin-top:18px;flex-wrap:wrap}.detail-links a{font-size:11px}.metric{font-size:42px;letter-spacing:-.04em;color:var(--green);margin:20px 0 6px}.metric small{display:inline;font-size:12px;letter-spacing:0;margin-left:10px;color:var(--muted)}.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;margin-top:30px}.about-copy p{font-size:16px;line-height:1.75;margin-bottom:24px;color:#526157}.about-copy p:first-child{color:var(--ink);font-size:23px;line-height:1.5;letter-spacing:-.025em}.about-row{border-top:1px solid var(--line);padding:20px 0}.about-row h3{font-size:16px;margin:9px 0}.about-row p{font-size:12px;line-height:1.7;color:var(--muted)}.contact-body{max-width:680px;padding:50px 0 70px}.contact-body h2{font-size:clamp(38px,5vw,64px);line-height:1.1;margin-bottom:24px}.contact-body p{font-size:16px;line-height:1.7;color:var(--muted);max-width:510px}.email{display:inline-block;font-size:clamp(18px,2.5vw,28px);margin-top:32px;text-decoration:none;border-bottom:1px solid var(--green);padding-bottom:8px}.copy{margin-left:12px;border:0;background:#e2e8d8;color:var(--green);font:10px var(--mono);padding:9px 12px;border-radius:3px}.contact-socials{display:flex;gap:28px;margin-top:36px;font-size:12px}.toast{min-height:24px;margin-top:10px;font:11px var(--mono);color:var(--green)}
-@media(min-width:1350px){.workspace{padding:0 65px}.view{padding-top:45px}.scene{height:440px}.home-grid{gap:50px}}@media(max-width:1100px){.app{grid-template-columns:172px 1fr}.rail{padding:28px 18px}.workspace{padding:0 30px}.scene{height:350px}.work-grid{grid-template-columns:205px 1fr;gap:18px}.detail{padding:22px}.home-grid{gap:22px}.intro{font-size:16px}}@media(max-width:760px){.app{display:block}.rail{height:auto;position:sticky;z-index:5;padding:17px 20px;display:grid;grid-template-columns:1fr auto;gap:15px;background:#203c30}.mark{font-size:20px}.nav{display:flex;grid-column:1/3;margin:0;gap:4px;justify-content:space-between}.nav a{padding:9px 12px;font-size:12px}.nav span{display:none}.workspace{padding:0 22px}.topbar{min-height:60px}.status{display:none}.view{padding-top:24px}.home-grid{display:block}.home-copy{padding:0 0 25px}h1{font-size:64px;line-height:1;margin-top:15px}.intro{max-width:440px}.scene{height:290px}.home-meta{gap:12px;margin-top:22px}.home-meta .eyebrow{font-size:8px}.home-meta strong{font-size:11px;line-height:1.5}.featured{align-items:flex-start}.featured p{max-width:240px}.work-heading{display:block}.work-grid{display:block}.project-list{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}.project-select{border:1px solid var(--line);padding:12px;min-height:106px}.detail{min-height:0;padding:20px}.detail h3{font-size:26px}.about-grid{display:block;margin-top:20px}.about-copy{margin-bottom:30px}.contact-body{padding:20px 0 60px}.contact-body h2{font-size:46px}.footer{font-size:8px}.work-heading h2{margin-bottom:8px}th,td{font-size:10px;padding:10px 2px}.segmented button{font-size:10px;padding:8px}.scene-foot{font-size:8px}.contact-socials{gap:20px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--bg:#f7f4ed;--ink:#11110f;--text:#45423c;--muted:#5b5852;--line:#c9c2b3;--green:#143ccc;--accent:#d8371f;--white:#fffdf8;
+  --panel:rgba(255,255,255,.6);--g1:#bfdcec;--g2:#f6e3b8;--g3:#d5e6cf;--glow:.85;
+  --serif:"Newsreader",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;color-scheme:light}
+html[data-theme="dark"]{--bg:#10110e;--ink:#f0eadc;--text:#cbc5b9;--muted:#aaa69c;--line:#4a4b44;--green:#8ea6ff;--accent:#ff7a66;--white:#191a16;
+  --panel:rgba(34,36,32,.66);--glow:.2;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font-family:"Inter",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;opacity:var(--glow);background:
+  radial-gradient(50vw 50vw at 88% 6%,var(--g1),transparent 72%),
+  radial-gradient(46vw 46vw at 4% 42%,var(--g2),transparent 72%),
+  radial-gradient(52vw 52vw at 74% 104%,var(--g3),transparent 72%)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400}
+h2{font-size:clamp(34px,4vw,46px);letter-spacing:-.025em;line-height:1.1;margin:10px 0 16px}
+a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.label{font:11px/1.7 var(--mono);color:var(--muted)}
 
-.rail{background:var(--bg);color:var(--ink);border-right:1px solid var(--ink)}
-.mark{font-family:"Newsreader",Georgia,serif;font-size:34px;color:var(--accent)}
-.nav a{color:var(--muted);border-radius:0}.nav a:hover{background:#e4ddd0;color:var(--ink)}.nav a[aria-current=page]{background:var(--ink);color:var(--bg)}.nav span{color:var(--accent);opacity:1}
-.topbar{border-color:var(--ink)}.status::before{background:var(--accent)}
-h1{font-family:"Newsreader",Georgia,serif;font-size:clamp(60px,7vw,108px);line-height:.94;letter-spacing:-.055em;margin:20px 0 26px}
-h1 span{font-family:inherit;color:var(--accent);letter-spacing:-.065em}
-h2{font-family:"Newsreader",Georgia,serif;font-size:43px;letter-spacing:-.035em;line-height:1.08}
-.intro{color:#4e4b45;font-size:18px;line-height:1.55}.button{border-radius:0}.button.primary{background:var(--green)}.button.primary:hover{background:#102c99}.button:hover{background:#e4ddd0}
-.scene{background:#e6dfd2;border-color:#bbb3a4;border-radius:0}.scene .scene-label,.scene-foot{color:#57534b}.scene-foot input{accent-color:var(--green)}.pause{border-radius:0;background:var(--bg);color:var(--ink);border-color:var(--line)}
-.home-meta{border-color:var(--ink)}.home-meta strong{font-size:13px}.text-link{color:var(--green)}.featured .eyebrow{color:var(--accent)}
-.project-select{border-radius:0}.project-select:hover{background:#e4ddd0}.project-select[aria-pressed=true]{background:#e4ddd0;border-color:var(--ink);border-left:3px solid var(--accent)}.project-select small{color:var(--accent)}.detail{border-radius:0;border-color:var(--ink)}.detail h3{font-family:"Newsreader",Georgia,serif;font-size:36px;line-height:1.06;letter-spacing:-.035em}.detail p{color:#4e4b45}.pill{border-radius:0}.segmented{background:#e6dfd2;border-radius:0}.segmented button{border-radius:0}.segmented button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.note{border-left-color:var(--accent);color:var(--muted)!important}.detail-links a{color:var(--green)}.metric{font-family:"Newsreader",Georgia,serif;font-size:48px}.about-copy p{color:#4e4b45}.about-row h3{font-family:"Newsreader",Georgia,serif;font-size:23px}.about-row{border-color:var(--ink)}.contact-body h2{font-family:"Newsreader",Georgia,serif}.email{border-color:var(--accent)}.copy{background:#e4ddd0;border-radius:0}.footer{border-color:var(--ink)}
-@media(max-width:760px){.rail{border-right:0;border-bottom:1px solid var(--ink)}.mark{font-size:27px}.rail .nav a{padding:8px 12px}h1{font-size:78px;line-height:.94}.home-copy{padding-bottom:25px}.intro{font-size:16px}h2{font-size:38px}.detail h3{font-size:32px}.contact-body h2{font-size:48px}}
-
-.app{display:block}.rail{height:70px;position:sticky;top:0;z-index:10;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0 48px;border-right:0;border-bottom:1px solid var(--ink);gap:25px;background:var(--bg)}.rail .mark{font:500 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}.nav{display:flex;gap:10px;margin:0}.nav a{font:500 10px "IBM Plex Mono",monospace;text-transform:uppercase;padding:10px 14px;gap:14px}.workspace{max-width:1440px;min-height:calc(100svh - 70px)}.topbar{min-height:62px;border-color:var(--line)}.view{padding-top:28px}.home-grid{grid-template-columns:1.2fr .8fr;gap:54px;align-items:center}.home-copy{padding:0 0 10px}.home-copy>.eyebrow{color:var(--green)}h1.editorial-title{font-size:clamp(80px,8.5vw,132px);line-height:.80;margin:20px 0 20px;font-weight:500;letter-spacing:-.068em}.editorial-title .line{display:block;color:var(--ink);font-style:normal}.editorial-title .line:nth-child(2){padding-left:70px;color:var(--accent);font-style:italic}.editorial-title .line:nth-child(3){padding-left:14px;letter-spacing:-.065em}.intro{max-width:610px;font-size:16px}.actions{margin-top:20px}.scene{height:390px}.home-meta{margin-top:26px;padding:18px 0}.featured{padding:12px 0}.footer{margin-top:auto}.about-grid{gap:50px}.contact-body{padding-top:25px}
-@media(min-width:1350px){.view{padding-top:28px}.workspace{padding:0 65px}.scene{height:430px}.home-grid{gap:70px}}
-@media(max-width:1100px){.rail{padding:0 30px}.home-grid{grid-template-columns:1.1fr .9fr;gap:28px}.scene{height:360px}h1.editorial-title{font-size:100px}}
-@media(max-width:760px){.rail{height:auto;min-height:100px;display:flex;flex-direction:column;gap:10px;align-items:stretch;padding:17px 22px 12px}.rail .mark{font-size:10px}.nav{justify-content:space-between;gap:3px}.nav a{font-size:9px;padding:8px 10px}.workspace{min-height:calc(100svh - 100px)}.home-grid{display:block}.home-copy{padding-bottom:26px}h1.editorial-title{font-size:clamp(73px,19vw,100px);margin:24px 0;line-height:.85}.editorial-title .line:nth-child(2){padding-left:36px}.editorial-title .line:nth-child(3){padding-left:7px}.scene{height:300px}.intro{font-size:15px;line-height:1.65}.actions{margin-top:20px}.home-meta{padding:18px 0}.topbar{min-height:56px}.about-grid{display:block}}
-
-.header-tools{display:flex;align-items:center;gap:18px;flex-shrink:0}.theme-toggle{border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 12px;font:500 9px var(--mono);text-transform:uppercase;min-width:58px}.theme-toggle:hover{border-color:var(--ink);background:var(--ink);color:var(--bg)}:root{color-scheme:light}
-html[data-theme="dark"]{--bg:#10110e;--ink:#f0eadc;--muted:#aaa69c;--line:#505149;--green:#7895ff;--accent:#ff654f;--white:#191a16;color-scheme:dark}
-html[data-theme="dark"] .intro,html[data-theme="dark"] .detail p,html[data-theme="dark"] .about-copy p{color:#cbc5b9}
-html[data-theme="dark"] .nav a:hover,html[data-theme="dark"] .button:hover,html[data-theme="dark"] .project-select:hover,html[data-theme="dark"] .project-select[aria-pressed=true],html[data-theme="dark"] .copy{background:#282a23}
-html[data-theme="dark"] .button.primary{color:#10110e}html[data-theme="dark"] .button.primary:hover{background:#9aaeff}
-html[data-theme="dark"] .scene{background:#1b1d18;border-color:var(--line)}html[data-theme="dark"] .scene .scene-label,html[data-theme="dark"] .scene-foot{color:var(--muted)}
-html[data-theme="dark"] .segmented{background:#282a23}html[data-theme="dark"] .segmented button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-html[data-theme="dark"] .about-copy p:first-child{color:var(--ink)}html[data-theme="dark"] .metric small{color:var(--muted)}
-@media(max-width:760px){.header-tools{gap:10px}.theme-toggle{min-width:52px;padding:7px 9px}.topbar{gap:10px}.topbar .eyebrow{font-size:9px}}
-html[data-theme="dark"] .nav a[aria-current="page"] span{color:#a52514}
-
-h1.editorial-title{font-size:clamp(78px,8vw,116px);font-weight:400;line-height:.87;letter-spacing:-.045em;margin:18px 0 24px}.editorial-title .line:nth-child(2){padding-left:52px}.editorial-title .line:nth-child(3){padding-left:12px;letter-spacing:-.045em}
-h2{font-size:39px;letter-spacing:-.025em;line-height:1.13}.detail h3{font-size:35px;letter-spacing:-.025em;line-height:1.12}.about-row h3{font-size:24px;line-height:1.2}
-.intro{line-height:1.65}.detail p{font-size:14px;line-height:1.7}.nav a{font-size:11px}.eyebrow{font-size:11px;letter-spacing:.055em}.project-select small,.pill{font-size:10px}.project-select strong{font-size:15px}.project-select span{font-size:12px}.scene .scene-label,.scene-foot{font-size:10px}.theme-toggle{font-size:10px}.footer{font-size:10px}.button.primary span{color:inherit}
-@media(max-width:1100px){h1.editorial-title{font-size:100px}}
-@media(max-width:760px){h1.editorial-title{font-size:clamp(67px,18vw,90px);line-height:.9;margin:20px 0 24px}.editorial-title .line:nth-child(2){padding-left:30px}.editorial-title .line:nth-child(3){padding-left:6px}.nav a{font-size:10px}.topbar .eyebrow{font-size:9px}h2{font-size:34px}.detail h3{font-size:30px}.scene .scene-label,.scene-foot{font-size:9px}.project-select small{font-size:9px}.footer{font-size:9px}}
-
-/* Day tracker */
-.day-strip{display:flex;align-items:center;gap:18px;padding:11px 0;border-bottom:1px solid var(--line);font:10px/1.7 var(--mono);color:var(--muted)}
+/* Header */
+.rail{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:25px;height:70px;padding:0 48px;
+  border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.mark{font:500 13px var(--mono);text-decoration:none}
+.nav{display:flex;gap:6px}
+.nav a{font:500 12px var(--mono);text-decoration:none;padding:10px 13px;color:var(--muted)}
+.nav a:hover{color:var(--ink);background:var(--panel)}
+.nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.workspace{max-width:1440px;min-height:calc(100svh - 70px);margin:0 auto;padding:0 48px;display:flex;flex-direction:column}
+main{flex:1}
+.day-strip{display:flex;align-items:center;gap:18px;padding:13px 0;border-bottom:1px solid var(--line);font:11px/1.7 var(--mono);color:var(--muted)}
 .day-strip b{font-weight:500;color:var(--ink)}
 .day-line{position:relative;flex:1;height:5px;border-radius:5px;background:linear-gradient(90deg,#1d2a55,#2c3363 18%,#f3a98a 26%,#9ccbe0 38%,#9ccbe0 62%,#f0b469 74%,#b5524f 79%,#2c2d62 86%,#1d2a55)}
 .day-line i{position:absolute;top:50%;width:15px;height:15px;margin:-7.5px;border-radius:50%;background:#ffc94d;border:2px solid var(--ink)}
 .day-line i.moon{background:#f4f1ea}
-.rain{border:1px solid var(--line);background:none;color:var(--ink);padding:5px 10px;font:500 10px var(--mono)}
-.rain:hover,.rain[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-/* Keyboard */
+.small-button{border:1px solid var(--line);background:none;padding:6px 11px;font:500 11px var(--mono)}
+.small-button:hover,.small-button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* Pages */
+.view{display:none;padding:34px 0 30px}
+.view.active{display:block;animation:appear .25s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(6px)}}
+.home-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:54px;align-items:center}
+h1{font-size:clamp(78px,8vw,116px);line-height:.87;letter-spacing:-.045em;margin:14px 0 26px}
+h1 span{display:block}
+h1 span:nth-child(2){padding-left:52px;color:var(--accent);font-style:italic}
+h1 span:nth-child(3){padding-left:12px}
+.intro{max-width:610px;font-size:17px;line-height:1.65;color:var(--text)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.button{display:inline-block;text-decoration:none;font-size:13px;border:1px solid var(--line);padding:13px 18px;background:var(--panel)}
+.button:hover{border-color:var(--ink)}
+.button.primary{background:var(--green);border-color:var(--green);color:#fff}
+html[data-theme="dark"] .button.primary{color:#10110e}
+.scene{height:400px;position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);touch-action:pan-y}
+.scene canvas{display:block;width:100%;height:100%;position:relative;z-index:1;touch-action:pan-y;cursor:grab}
+.scene canvas:active{cursor:grabbing}
+.scene-label{position:absolute;top:18px;left:20px;z-index:2;font:11px var(--mono);color:var(--muted)}
+.scene-foot{position:absolute;bottom:16px;left:20px;right:20px;z-index:2;display:flex;align-items:center;gap:14px;font:11px var(--mono);color:var(--muted)}
+.scene-foot label{white-space:nowrap}
+.scene-foot input{width:100%;min-width:0;accent-color:var(--green)}
+.fallback{position:absolute;inset:50px 45px 60px;display:grid;place-items:center}
+.fallback svg{width:100%;height:100%;opacity:.7}
+.scene.live .fallback{display:none}
+.home-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:30px;padding:20px 0;border-block:1px solid var(--line)}
+.home-meta strong{display:block;font-size:14px;font-weight:400;line-height:1.5;margin-top:5px}
+
+/* Work: SuperAlign */
+.role{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+.flagship{margin-top:18px;padding:clamp(24px,4vw,52px);background:var(--panel);border:1px solid var(--line)}
+.flagship .top{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:end}
+.flagship .name{font-size:clamp(68px,9vw,132px);line-height:.85;letter-spacing:-.05em}
+.lead{font-size:18px;line-height:1.65;color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:40px 0;padding:24px 0;border-block:1px solid var(--line)}
+.stats strong{display:block;font:400 clamp(32px,3.6vw,48px)/1 var(--serif);letter-spacing:-.03em;color:var(--green)}
+.stats span{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:9px}
+.flagship h3,.next h3{font-size:28px;letter-spacing:-.02em;line-height:1.15;margin-bottom:12px}
+.body{font-size:15px;line-height:1.7;color:var(--text);max-width:720px}
+.bars{margin:22px 0 14px}
+.bar-row{display:grid;grid-template-columns:230px 1fr 48px;gap:18px;align-items:center;padding:10px 0;font-size:14px}
+.bar-row small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.bar{height:12px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.bar i{display:block;height:100%;background:color-mix(in srgb,var(--ink) 42%,transparent)}
+.bar-row.ours{font-weight:600}
+.bar-row.ours .bar i{background:var(--green)}
+.bar-row b{text-align:right;font-weight:inherit;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin:42px 0 30px}
+.next{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;padding:36px clamp(24px,4vw,52px);border:1px solid var(--line);border-top:0}
+
+/* Personal research */
+.work-grid{display:grid;grid-template-columns:255px 1fr;gap:30px;margin-top:24px}
+.project-list{display:grid;gap:6px;align-content:start}
+.project-select{border:1px solid var(--line);background:none;padding:17px 15px;text-align:left}
+.project-select:hover{background:var(--panel)}
+.project-select[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.project-select strong{display:block;font-size:15px;font-weight:500}
+.project-select span{display:block;font-size:13px;opacity:.78;margin-top:5px}
+.detail{padding:28px 32px;background:var(--panel);border:1px solid var(--line);min-height:440px}
+.detail h3{font-size:36px;letter-spacing:-.025em;line-height:1.12;margin:8px 0 18px;max-width:560px}
+.detail p{font-size:15px;line-height:1.7;max-width:660px;color:var(--text);margin-bottom:16px}
+.segmented{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line);margin-bottom:10px}
+.segmented button{border:0;background:none;padding:8px 12px;font-size:12px}
+.segmented button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:16px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px 8px 11px 0;line-height:1.4;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:500}
+td:not(:first-child),th:not(:first-child){text-align:right;padding-right:0}
+.metric{font:400 50px/1.1 var(--serif);letter-spacing:-.03em;color:var(--green);margin:18px 0 12px}
+.metric small{font:400 14px/1.4 "Inter",Arial,sans-serif;letter-spacing:0;color:var(--muted);margin-left:8px}
+.detail .note,.note{font-size:13px;line-height:1.65;color:var(--muted);max-width:720px;border-top:1px dashed var(--line);padding-top:13px}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;font-size:14px}
+.links a{color:var(--green)}
+
+/* About and contact */
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;margin-top:24px}
+.about-copy p{font-size:16px;line-height:1.75;margin-bottom:22px;color:var(--text)}
+.about-copy p:first-child{color:var(--ink);font:400 27px/1.4 var(--serif);letter-spacing:-.015em}
+.about-row{border-top:1px solid var(--line);padding:18px 0}
+.about-row h3{font-size:23px;line-height:1.2;margin:6px 0 8px}
+.about-row p{font-size:14px;line-height:1.7;color:var(--text)}
+.contact-body{max-width:700px;padding:20px 0 60px}
+.contact-body h2{font-size:clamp(44px,5.5vw,70px)}
+.contact-body p{font-size:17px;line-height:1.7;color:var(--text);max-width:520px}
+.email{display:inline-block;font-size:clamp(18px,2.5vw,28px);margin:30px 14px 14px 0;text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:6px}
+.toast{min-height:24px;font:12px var(--mono);color:var(--green)}
+
+/* Keyboard and footer */
 .piano{padding:26px 0 30px}
-.piano p{font:11px/1.7 var(--mono);color:var(--muted);margin-bottom:12px}
+.piano p{margin-bottom:12px}
 .keys{position:relative;display:flex;height:112px;touch-action:manipulation}
 .keys button{padding:0;border:1px solid #11110f}
-.keys .white{flex:1;background:#fffdf7}
-.keys .white+.white{border-left:0}
-.keys .black{position:absolute;top:0;height:60%;background:#11110f}
-.keys .white:active,.keys .white.on{background:#f8b3a6}
-.keys .black:active,.keys .black.on{background:#f0442d}
-html[data-theme="dark"] .keys .white{background:#e9e3d6}
-html[data-theme="dark"] .keys .white.on{background:#f8b3a6}
-@media(max-width:760px){.day-strip{gap:11px;font-size:9px}.day-strip .season{display:none}}
-</style></head>
-<body><div class="app">
-<aside class="rail"><a class="mark" href="#overview" style="text-decoration:none" aria-label="Aviral Nigam home">Aviral Nigam / Research</a><nav class="nav" aria-label="Main navigation"><a href="#overview" aria-current="page">Overview <span>01</span></a><a href="#work">Work <span>02</span></a><a href="#about">About <span>03</span></a><a href="#contact">Contact <span>04</span></a></nav></aside>
-<div class="workspace"><header class="topbar"><span class="eyebrow" id="view-title">Portfolio / Overview</span><span class="status">Open to research opportunities</span><div class="header-tools"><button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to night mode">Night</button><a class="resume-link" href="Aviral_Nigam_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a></div></header>
-<div class="day-strip"><b id="day-time"></b><span id="day-phase"></span><span class="day-line" aria-hidden="true"><i id="day-dot"></i></span><span class="season" id="day-season"></span><button class="rain" id="rain" type="button" aria-pressed="false">Play rain</button></div>
-<main style="flex:1;display:flex;flex-direction:column;min-width:0">
-<section id="overview" class="view active" aria-label="Overview"><div class="home-grid"><div class="home-copy"><div class="eyebrow muted">AI safety research</div><h1 class="editorial-title"><span class="line">AI safety</span><span class="line">through</span><span class="line">evidence.</span></h1><p class="intro">I’m <strong>Aviral Nigam</strong>, an AI safety intern at SuperAlign.ai. I test where language models fail, and help build models that catch private data leaks and prompt injection.</p><div class="actions"><a class="button primary" href="#work">Explore my work <span>↗</span></a><a class="button" href="#contact">Get in touch</a></div></div><div class="scene" id="scene"><div class="scene-label">01 / LAYER STUDY · DRAG TO ROTATE</div><div class="fallback" aria-hidden="true"><svg viewBox="0 0 360 280" fill="none"><g stroke="#143ccc" stroke-width="1.4"><ellipse cx="180" cy="140" rx="115" ry="85"/><ellipse cx="180" cy="140" rx="84" ry="112" transform="rotate(35 180 140)"/><ellipse cx="180" cy="140" rx="84" ry="112" transform="rotate(-35 180 140)"/><ellipse cx="180" cy="140" rx="54" ry="55"/></g><circle cx="180" cy="140" r="24" fill="#f0442d"/></svg></div><div class="scene-foot"><label for="spread">Separate layers</label><input type="range" id="spread" min="0" max="100" value="22"><button class="pause" id="pause" aria-pressed="false" aria-label="Pause automatic rotation">Pause</button></div></div></div><div class="home-meta"><div><span class="eyebrow muted">Currently</span><strong>AI Safety Intern, SuperAlign.ai<br>B.Tech, MIT Manipal</strong></div><div><span class="eyebrow muted">Focus</span><strong>AI safety & model behavior</strong></div><div><span class="eyebrow muted">Selected publication</span><strong>Last Translation Benchmark</strong></div></div><div class="featured"><div><span class="eyebrow muted">Latest release</span><p>Prism 2, a small model that finds private data without sending it to the cloud.</p></div><a class="text-link" href="#work/prism">See how it compares ↗</a></div></section>
-<section id="work" class="view" aria-label="Selected work"><div class="eyebrow muted">Selected research & projects</div><div class="work-heading"><h2>Five projects. Specific questions.</h2><p>Select a project to explore.</p></div><div class="work-grid"><div class="project-list" aria-label="Projects"><button class="project-select" data-project="prism" aria-pressed="true"><small>01 / SUPERALIGN.AI</small><strong>Prism 2</strong><span>Finding private data on your device</span></button><button class="project-select" data-project="missing" aria-pressed="false"><small>02 / BEHAVIORAL EVALUATION</small><strong>Missing information</strong><span>Uncertainty under silent omissions</span></button><button class="project-select" data-project="ltb" aria-pressed="false"><small>03 / PUBLICATION</small><strong>Last Translation Benchmark</strong><span>Adversarial translation examples</span></button><button class="project-select" data-project="facttrace" aria-pressed="false"><small>04 / VERIFICATION</small><strong>FactTrace</strong><span>Evidence for individual claims</span></button><button class="project-select" data-project="calibcheck" aria-pressed="false"><small>05 / CALIBRATION</small><strong>CalibCheck</strong><span>Confidence versus correctness</span></button></div><article class="detail" id="project-detail" aria-live="polite"></article></div></section>
-<section id="about" class="view" aria-label="About Aviral"><div class="eyebrow muted">A little context</div><h2>Research, and life outside it.</h2><div class="about-grid"><div class="about-copy"><p>I’m an AI safety intern at SuperAlign.ai and a third-year Data Science and Engineering student at MIT Manipal.</p><p>At SuperAlign, I was part of the core team behind <a href="https://superalign.ai/writing/introducing-prism-2" target="_blank" rel="noopener noreferrer">Prism 2</a>, a small model that finds private data like names, card numbers and passwords, right on your device. In SuperAlign’s published tests it ranked first overall against seven outside detectors, including OpenAI Privacy Filter and NVIDIA GLiNER-PII, with zero false alarms on clean code and documents.</p><p>I’ve also trained an internal model, built on SuperAlign’s own in-house base model, that catches prompt injections and jailbreaks. It’s still in testing, and already ranks among the top models in our internal comparisons.</p><p>In my own research I look at reasoning faithfulness, confidence calibration, and red teaming to uncover model failures.</p><p>I’m also interested in how reinforcement learning from human feedback (RLHF) shapes model behavior, and in instrumental convergence: why systems with different goals may develop similar incentives to seek power or preserve themselves.</p><p>Outside research, I play keyboard, listen to Bollywood classics, and enjoy coffee and the sound of rain.</p><a class="button" href="Aviral_Nigam_Resume.pdf" target="_blank" rel="noopener">Read my resume ↗</a></div><div><div class="about-row"><span class="eyebrow muted">Experience</span><h3>AI Safety Intern, SuperAlign.ai</h3><p>Part of the core team behind Prism 2 for private data detection. Trained an internal model for prompt injection detection, now in testing. My work covers data, training and evaluation.</p></div><div class="about-row"><span class="eyebrow muted">Education</span><h3>Manipal Institute of Technology, MAHE</h3><p>B.Tech in Data Science and Engineering<br>Expected July 2028</p></div><div class="about-row"><span class="eyebrow muted">Tools I use</span><h3>Python · PyTorch · Hugging Face</h3><p>Agentic workflows: LangChain, LangGraph<br>FAISS, Sentence-Transformers, scikit-learn<br>Linux, Git, CUDA, Java, Bash</p></div><div class="about-row"><span class="eyebrow muted">How I evaluate</span><h3>Controls, evidence, and limitations</h3><p>Behavioral tests, claim verification, calibration metrics, and adversarial examples. Small experiments need clear boundaries around their conclusions.</p></div></div></div></section>
-<section id="contact" class="view" aria-label="Contact"><div class="eyebrow muted">Contact</div><div class="contact-body"><h2>Let’s work on a<br>useful research question.</h2><p>I’m interested in research internships, fellowships, and collaborations in AI safety and LLM evaluation.</p><a class="email" href="mailto:nigamaviral21@gmail.com">nigamaviral21@gmail.com ↗</a><button class="copy" id="copy">Copy email</button><div class="toast" id="copy-status" role="status"></div><div class="contact-socials"><a href="https://github.com/Aviral0gHub" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/aviral-nigam-a0b469271/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="Aviral_Nigam_Resume.pdf" download>Resume ↓</a></div></div></section>
+.white{flex:1;background:#fffdf7}
+.white+.white{border-left:0}
+.black{position:absolute;top:0;height:60%;background:#11110f}
+.white:active,.white.on{background:#f8b3a6}
+.black:active,.black.on{background:#d8371f}
+.footer{padding:18px 0 26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font:11px var(--mono);color:var(--muted)}
+
+@media(max-width:1000px){
+  .rail,.workspace{padding-inline:30px}
+  .home-grid{gap:28px}
+  h1{font-size:88px}
+  .scene{height:350px}
+  .flagship .top,.next,.two{grid-template-columns:1fr;gap:26px}
+  .work-grid{grid-template-columns:210px 1fr;gap:18px}
+}
+@media(max-width:760px){
+  .rail{height:auto;flex-direction:column;align-items:stretch;gap:8px;padding:14px 20px 10px}
+  .nav{justify-content:space-between;gap:0}
+  .nav a{font-size:11px;padding:8px 6px}
+  .workspace{padding-inline:20px}
+  .day-strip{gap:10px;flex-wrap:wrap}
+  .day-line{order:5;flex:1 0 100%;margin:5px 0}
+  .season{display:none}
+  .day-strip #rain{margin-left:auto}
+  .home-grid,.work-grid,.about-grid{display:block}
+  h1{font-size:clamp(66px,18vw,90px)}
+  h1 span:nth-child(2){padding-left:30px}
+  .scene{height:300px;margin-top:28px}
+  .home-meta{grid-template-columns:1fr;gap:16px}
+  .stats{grid-template-columns:1fr 1fr}
+  .bar-row{grid-template-columns:1fr 46px;gap:6px 12px}
+  .bar{grid-column:1/3;grid-row:2}
+  .project-list{grid-template-columns:1fr 1fr;margin:20px 0 16px}
+  .detail{padding:20px;min-height:0}
+  .detail h3{font-size:30px}
+  table{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="rail">
+  <a class="mark" href="#overview">Aviral Nigam</a>
+  <nav class="nav" aria-label="Main navigation"><a href="#overview" aria-current="page">Overview</a><a href="#superalign">Work</a><a href="#work">Personal</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+<div class="workspace">
+<div class="day-strip"><b id="day-time"></b><span id="day-phase"></span><span class="day-line" aria-hidden="true"><i id="day-dot"></i></span><span class="season" id="day-season"></span><button class="small-button" id="rain" type="button" aria-pressed="false">Play rain</button><button class="small-button" id="theme-toggle" type="button">Night</button></div>
+<main>
+
+<section id="overview" class="view active" aria-label="Overview">
+  <div class="home-grid">
+    <div>
+      <h1><span>AI safety</span><span>through</span><span>evidence.</span></h1>
+      <p class="intro">I’m <strong>Aviral Nigam</strong>. I build models that keep AI safe. I’m on the core team behind Prism 2, SuperAlign’s flagship private data detection model, and I’m working on a guard model that stops prompt injections and jailbreaks.</p>
+      <div class="actions"><a class="button primary" href="#superalign">My work at SuperAlign</a><a class="button" href="#work">Personal research</a><a class="button" href="Aviral_Nigam_Resume.pdf" target="_blank" rel="noopener">Resume</a></div>
+    </div>
+    <div class="scene" id="scene"><div class="scene-label">Drag to rotate</div><div class="fallback" aria-hidden="true"><svg viewBox="0 0 360 280" fill="none"><g stroke="#143ccc" stroke-width="1.4"><ellipse cx="180" cy="140" rx="115" ry="85"/><ellipse cx="180" cy="140" rx="84" ry="112" transform="rotate(35 180 140)"/><ellipse cx="180" cy="140" rx="84" ry="112" transform="rotate(-35 180 140)"/><ellipse cx="180" cy="140" rx="54" ry="55"/></g><circle cx="180" cy="140" r="24" fill="#f0442d"/></svg></div><div class="scene-foot"><label for="spread">Separate layers</label><input type="range" id="spread" min="0" max="100" value="22"><button class="small-button" id="pause" type="button" aria-pressed="false" aria-label="Pause automatic rotation">Pause</button></div></div>
+  </div>
+  <div class="home-meta">
+    <div><span class="label">Currently</span><strong>AI Safety Intern, SuperAlign</strong></div>
+    <div><span class="label">Studying</span><strong>Data Science and Engineering, MIT Manipal</strong></div>
+    <div><span class="label">Published</span><strong>Last Translation Benchmark, dataset co-author</strong></div>
+  </div>
+</section>
+
+<section id="superalign" class="view" aria-label="Work at SuperAlign">
+  <div class="role"><h2>AI Safety Intern, SuperAlign</h2><span class="label">December 2026 to now</span></div>
+  <div class="flagship">
+    <div class="top">
+      <h3 class="name">Prism 2</h3>
+      <p class="lead">SuperAlign’s flagship model for finding private data in text. It spots 40 types, from names and card numbers to passwords and health records, right on your device and before anything is shared. I’m on the core team behind it.</p>
+    </div>
+    <div class="stats">
+      <div><strong>74.1</strong><span>exact span F1, against 59.6 for the closest outside system</span></div>
+      <div><strong>28.9 MB</strong><span>core model, 46.6 MB with embeddings</span></div>
+      <div><strong>5.5 ms</strong><span>for a 64-token input on an Apple M4 CPU</span></div>
+      <div><strong>0</strong><span>false alarms on 100 clean code and documentation files</span></div>
+    </div>
+    <h3>Against the rest</h3>
+    <p class="body">Exact span F1 checks that the whole value was found, with the right start, end and type.</p>
+    <div class="bars" id="rivals"></div>
+    <div class="two">
+      <div><h3>Under the hood</h3><table><tbody id="specs"></tbody></table></div>
+      <div><h3>By benchmark</h3><table><thead><tr><th>Exact span F1</th><th>Prism 2</th></tr></thead><tbody id="suites"></tbody></table></div>
+    </div>
+    <p class="body">Earlier versions read 40 label descriptions before every document. Prism 2 drops them and predicts everything in one pass, which cut average H100 latency from over 114 ms to 23.5 ms per document. Its training data was checked for overlap with every test set, and none was found.</p>
+    <p class="note" style="margin-top:22px">Published by SuperAlign from its own evaluation on 9,534 documents against seven outside systems, five of which are shown. Prism 2 is weaker on some data, such as medical details, where it scored 44.0 character F1. The full download, with tokenizer, is 80.9 MB.</p>
+    <p class="links"><a href="https://superalign.ai/writing/introducing-prism-2" target="_blank" rel="noopener noreferrer">Read the official release</a></p>
+  </div>
+  <div class="next">
+    <div><span class="label">Unreleased, releasing soon</span><h3>Prompt attack guard</h3></div>
+    <p class="body">I’m working on this model across dataset generation, training and evaluation. It’s built on SuperAlign’s own base model and catches jailbreaks, several forms of prompt injection, and other prompt-based attacks before they reach an AI agent. It already ranks among the top models in our internal comparisons, and newer versions are on the way.</p>
+  </div>
+</section>
+
+<section id="work" class="view" aria-label="Personal research">
+  <h2>Personal research</h2>
+  <p class="body">Independent of my work at SuperAlign.</p>
+  <div class="work-grid">
+    <div class="project-list" aria-label="Projects">
+      <button class="project-select" type="button" data-project="missing"><strong>Missing information</strong><span>Does a model notice?</span></button>
+      <button class="project-select" type="button" data-project="ltb"><strong>Last Translation Benchmark</strong><span>Publication, 109 languages</span></button>
+      <button class="project-select" type="button" data-project="facttrace"><strong>FactTrace</strong><span>Evidence for each claim</span></button>
+      <button class="project-select" type="button" data-project="calibcheck"><strong>CalibCheck</strong><span>Confidence versus correctness</span></button>
+    </div>
+    <article class="detail" id="project-detail" aria-live="polite"></article>
+  </div>
+</section>
+
+<section id="about" class="view" aria-label="About Aviral">
+  <h2>Research, and life outside it.</h2>
+  <div class="about-grid">
+    <div class="about-copy">
+      <p>I build and break AI safety models. I’m an AI safety intern at SuperAlign and a third-year Data Science and Engineering student at MIT Manipal.</p>
+      <p>I’m on the core team behind <a href="#superalign">Prism 2</a>, which scores 74.1 exact span F1 in SuperAlign’s published tests, ahead of OpenAI Privacy Filter (53.8) and NVIDIA GLiNER-PII (43.0). I’m also working on an unreleased guard model against prompt injection and jailbreaks.</p>
+      <p>In my own research I go after reasoning faithfulness, confidence calibration, and red teaming, to find where models fail and prove it.</p>
+      <p>I’m also interested in how RLHF shapes model behavior, in recursive self-improvement, and in instrumental convergence: why systems with different goals may develop similar incentives to seek power or preserve themselves.</p>
+      <p>Outside research, I play keyboard, listen to Bollywood classics, and enjoy coffee and the sound of rain.</p>
+      <a class="button" href="Aviral_Nigam_Resume.pdf" target="_blank" rel="noopener">Read my resume</a>
+    </div>
+    <div>
+      <div class="about-row"><span class="label">Experience</span><h3>AI Safety Intern, SuperAlign</h3><p>Core team behind Prism 2. Working on a guard model across dataset generation, training and evaluation.</p></div>
+      <div class="about-row"><span class="label">Education</span><h3>Manipal Institute of Technology, MAHE</h3><p>B.Tech in Data Science and Engineering, expected July 2028. Coursework in deep learning, statistical modeling, linear algebra and probability, and algorithms.</p></div>
+      <div class="about-row"><span class="label">Recognition</span><h3>Algoverse AI Research Fellowship</h3><p>Shortlisted for the Fall 2026 cohort.</p></div>
+      <div class="about-row"><span class="label">Tools</span><h3>Python, PyTorch, Hugging Face</h3><p>Sentence Transformers, scikit-learn, FAISS, Modal, MLflow, LangChain, LangGraph, Java, Bash, Linux, Git, CUDA</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="view" aria-label="Contact">
+  <div class="contact-body">
+    <h2>Let’s work on a useful research question.</h2>
+    <p>I’m interested in research internships, fellowships, and collaborations in AI safety and LLM evaluation.</p>
+    <a class="email" href="mailto:nigamaviral21@gmail.com">nigamaviral21@gmail.com</a><button class="small-button" id="copy" type="button">Copy email</button>
+    <div class="toast" id="copy-status" role="status"></div>
+    <div class="links"><a href="https://github.com/Aviral0gHub" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/aviral-nigam-a0b469271/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="Aviral_Nigam_Resume.pdf" target="_blank" rel="noopener">Resume</a></div>
+  </div>
+</section>
 </main>
-<div class="piano"><p>I play keyboard. Try this one.</p><div class="keys" id="keys" role="group" aria-label="Playable piano keys"></div></div>
-<footer class="footer"><span>© 2026 Aviral Nigam</span><span>Manipal, India</span><a href="mailto:nigamaviral21@gmail.com">Say hello ↗</a></footer></div></div>
-<script>
-const themeButton=document.getElementById('theme-toggle'),systemTheme=matchMedia('(prefers-color-scheme:dark)');let manualTheme=false;
-try{manualTheme=['dark','light'].includes(localStorage.getItem('aviral-theme'))}catch{}
-function setTheme(theme,persist=false){const dark=theme==='dark';document.documentElement.dataset.theme=dark?'dark':'light';themeButton.textContent=dark?'Day':'Night';themeButton.setAttribute('aria-pressed',String(dark));themeButton.setAttribute('aria-label',dark?'Switch to day mode':'Switch to night mode');document.querySelector('meta[name="theme-color"]').content=dark?'#10110e':'#efe9dc';if(persist){manualTheme=true;try{localStorage.setItem('aviral-theme',theme)}catch{}}window.dispatchEvent(new Event('theme-change'))}
-setTheme(document.documentElement.dataset.theme);themeButton.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true));systemTheme.addEventListener('change',e=>{if(!manualTheme)setTheme(e.matches?'dark':'light')});
 
-const rivals=[['Prism 2','74.1','46.6 MB','0'],['CobuildX PII v0.2','59.6','272.6 MB','20'],['OpenAI Privacy Filter','53.8','2,799 MB','0'],['GLiNER2-PII','51.3','1,229 MB','260'],['PII-Tracer','48.8','1,192 MB','20'],['NVIDIA GLiNER-PII','43.0','1,782 MB','140']];
-const projects={prism:{tag:'01 / SuperAlign.ai · December 2026',title:'Finding private data before it leaves your device',tags:['40 types of private data','Runs locally','Team project'],body:'Prism 2 finds things like names, card numbers, passwords and health details in text, so they can be hidden before the text is shared or logged. I was part of the core team behind it, mostly on the data side.',extra:'<div class="metric">74.1 <small>exact span F1, against 59.6 for the closest outside system</small></div><div class="experiment"><table><thead><tr><th>Model</th><th>Exact span F1</th><th>Weights</th><th>False alarms</th></tr></thead><tbody>'+rivals.map((r,i)=>'<tr>'+r.map(c=>'<td>'+(i?c:'<strong>'+c+'</strong>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p>Exact span F1 checks that the whole value was found with the right start, end and type. False alarms were counted on 100 clean code and documentation files. Prism 2 led 9 of 12 scored benchmarks on this measure against 7 outside systems.</p>',note:'Published by SuperAlign from its own evaluation on 9,534 documents. The table shows five of the seven outside systems. Prism 2 is weaker on some data, such as medical details, where it scored 44.0 character F1.',links:[['Full results','https://superalign.ai/writing/introducing-prism-2']]},missing:{tag:'02 / Behavioral evaluation',title:'When a missing detail does not look missing',tags:['Qwen3-4B','20 situations · 60 prompts','Two evaluation rounds'],body:'I tested whether a model asks for more information when a policy decision depends on a fact that is absent. Each situation has a complete, underspecified, and misleading version.',extra:'<div class="experiment"><div class="segmented" aria-label="Recorded evaluation round"><button data-round="implicit" aria-pressed="true">Silent omissions</button><button data-round="explicit" aria-pressed="false">Explicit control</button></div><table><thead><tr><th>Prompt variant</th><th>Correct decisions</th><th>Mean confidence</th></tr></thead><tbody id="round-table"></tbody></table></div><p id="round-summary"></p>',note:'Recorded results, not live inference. One model, 20 synthetic situations. The follow-up changed both omission cues and instructions, so it does not isolate either cause.',links:[['Repository','https://github.com/Aviral0gHub/fit-missing-information-eval'],['Results CSV','https://github.com/Aviral0gHub/fit-missing-information-eval/blob/main/round_comparison.csv']]},ltb:{tag:'03 / Publication · September 2026',title:'Last Translation Benchmark',tags:['Adversarial evaluation','Translation','Dataset co-author'],body:'I contributed adversarial text examples to a multilingual benchmark built around human-authored inputs and explicit verification rules. The aim is to expose translation failures that ordinary examples can miss.',extra:'<p>The benchmark includes text, image, audio, and video tasks. My contribution was to dataset construction; I’m named on the dataset-author list.</p>',note:'V. Zouhar et al., Last Translation Benchmark, arXiv:2609.04173. Contribution scope: adversarial text examples. Current model rankings are available on the external leaderboard.',links:[['Paper','https://arxiv.org/abs/2609.04173'],['Dataset','https://huggingface.co/datasets/zouhar/last-translation-benchmark'],['Leaderboard','https://last-translation-benchmark.vilda.net/']]},facttrace:{tag:'04 / Claim verification · August 2026',title:'FactTrace',tags:['FAISS','Dense retrieval','NLI'],body:'A pipeline that splits a reasoning trace into claims, retrieves evidence, and labels each claim as supported, contradicted, or unverifiable.',extra:'<div class="metric">87.7% <small>57 / 65 claims matched author-assigned step labels</small></div><p>Includes an offline TF-IDF and heuristic baseline, alongside dense retrieval and a RoBERTa-large-MNLI scorer.</p>',note:'The curated traces contain deliberately placed errors in their final steps. This verifies factual claims against evidence; it does not establish whether a model’s explanation reflects its internal reasoning.',links:[['Repository','https://github.com/Aviral0gHub/facttrace'],['Evaluation output','https://github.com/Aviral0gHub/facttrace/blob/main/data/eval_results.json']]},calibcheck:{tag:'05 / Confidence calibration · August 2026',title:'CalibCheck',tags:['Qwen2.5-0.5B','ECE & Brier score','60 questions · 6 domains'],body:'An evaluation of whether stated confidence tracks correctness. The pipeline reports calibration metrics, reliability diagrams, and domain-specific gaps.',extra:'<div class="metric">0.1432 <small>verbalized-confidence ECE</small></div><p>On the ten sports questions, accuracy was 30% while mean stated confidence was 87.5%. Domain-level results exposed a larger gap than the aggregate.</p>',note:'Small sample: ten questions per domain. The raw-probability comparison uses GPT-2, a different model performing below chance on this task, so it cannot isolate the effect of confidence elicitation.',links:[['Repository','https://github.com/Aviral0gHub/calibcheck']]}};
-let selected='prism';const detail=document.getElementById('project-detail');
-function renderProject(key){selected=key in projects?key:'prism';const p=projects[selected];document.querySelectorAll('[data-project]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.project===selected)));detail.innerHTML='<div class="eyebrow muted">'+p.tag+'</div><h3>'+p.title+'</h3><div class="pills">'+p.tags.map(t=>'<span class="pill">'+t+'</span>').join('')+'</div><p>'+p.body+'</p>'+p.extra+'<p class="note">'+p.note+'</p><div class="detail-links">'+p.links.map(([l,u])=>'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+l+' ↗</a>').join('')+'</div>';if(selected==='missing'){setRound('implicit');detail.querySelectorAll('[data-round]').forEach(b=>b.addEventListener('click',()=>setRound(b.dataset.round)))}}
-function setRound(round){const implicit=round==='implicit';detail.querySelectorAll('[data-round]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.round===round)));document.getElementById('round-table').innerHTML=(implicit?[['Complete','20 / 20','99.25%'],['Underspecified','10 / 20','65.0%'],['Misleading','8 / 20','68.25%']]:[['Complete','20 / 20','98.0%'],['Underspecified','20 / 20','33.0%'],['Misleading','20 / 20','35.0%']]).map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');document.getElementById('round-summary').textContent=implicit?'22 of 40 incomplete cases received an unsupported YES or NO. Of those, 21 had confidence of at least 80%.':'When omissions were explicitly signalled and instructions warned against assumptions, all 60 decisions were correct.'}
-function route(){const [v,k]=location.hash.slice(1).split('/');const id=['overview','work','about','contact'].includes(v)?v:'overview';document.querySelectorAll('.view').forEach(s=>{s.classList.toggle('active',s.id===id);s.inert=s.id!==id});document.querySelectorAll('.nav a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.getElementById('view-title').textContent='Portfolio / '+id[0].toUpperCase()+id.slice(1);if(id==='work')renderProject(k||selected);window.dispatchEvent(new Event('portfolio-view'));window.scrollTo(0,0)}
-document.querySelectorAll('[data-project]').forEach(b=>b.addEventListener('click',()=>{if(location.hash==='#work/'+b.dataset.project)renderProject(b.dataset.project);else location.hash='work/'+b.dataset.project}));window.addEventListener('hashchange',route);route();
-document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('nigamaviral21@gmail.com');document.getElementById('copy-status').textContent='Email copied.'}catch{document.getElementById('copy-status').textContent='Select the email address above to copy it.'}});
-</script>
-<script>
-(() => {
-  const $ = (id) => document.getElementById(id);
+<div class="piano"><p class="label">I play keyboard. Try this one.</p><div class="keys" id="keys" role="group" aria-label="Playable piano keys"></div></div>
+<footer class="footer"><span>© 2026 Aviral Nigam</span><span>Manipal, India</span></footer>
+</div>
 
-  // Day tracker, always on India time
-  const phases = [[0, "Late night"], [5, "Early morning"], [8, "Morning"],
-    [12, "Afternoon"], [16, "Evening"], [19, "Night"]];
-  const seasons = ["Winter", "Winter", "Summer", "Summer", "Summer", "Monsoon",
-    "Monsoon", "Monsoon", "Monsoon", "Post-monsoon", "Post-monsoon", "Winter"];
-  function update() {
-    const india = new Date(Date.now() + 330 * 60000);
-    const h = india.getUTCHours(), m = india.getUTCMinutes();
-    $("day-time").textContent = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")} IST`;
-    $("day-phase").textContent = phases.filter((p) => h >= p[0]).pop()[1];
-    $("day-season").textContent = seasons[india.getUTCMonth()];
-    $("day-dot").style.left = `${((h * 60 + m) / 1440) * 100}%`;
-    $("day-dot").classList.toggle("moon", h < 6 || h >= 19);
+<script>
+const $ = (id) => document.getElementById(id);
+const root = document.documentElement;
+
+// Light and dark
+const systemDark = matchMedia("(prefers-color-scheme:dark)");
+function setTheme(theme, save) {
+  const dark = theme === "dark";
+  root.dataset.theme = theme;
+  $("theme-toggle").textContent = dark ? "Day" : "Night";
+  $("theme-toggle").setAttribute("aria-label", dark ? "Switch to day mode" : "Switch to night mode");
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#10110e" : "#f7f4ed";
+  if (save) try { localStorage.setItem("aviral-theme", theme); } catch {}
+  dispatchEvent(new Event("theme-change"));
+}
+setTheme(root.dataset.theme);
+$("theme-toggle").addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark", true));
+systemDark.addEventListener("change", (e) => {
+  let saved;
+  try { saved = localStorage.getItem("aviral-theme"); } catch {}
+  if (!saved) setTheme(e.matches ? "dark" : "light");
+});
+
+// Prism 2 numbers, from SuperAlign's official release
+const rows = (list) => list.map((r) => "<tr>" + r.map((c) => `<td>${c}</td>`).join("") + "</tr>").join("");
+$("rivals").innerHTML = [
+  ["Prism 2", 74.1, "46.6 MB, 0 false alarms"],
+  ["CobuildX PII v0.2", 59.6, "272.6 MB, 20 false alarms"],
+  ["OpenAI Privacy Filter", 53.8, "2,799 MB, 0 false alarms"],
+  ["GLiNER2-PII", 51.3, "1,229 MB, 260 false alarms"],
+  ["PII-Tracer", 48.8, "1,192 MB, 20 false alarms"],
+  ["NVIDIA GLiNER-PII", 43.0, "1,782 MB, 140 false alarms"],
+].map(([name, score, info], i) => `<div class="bar-row${i ? "" : " ours"}"><span>${name}<small>${info}</small></span><span class="bar"><i style="width:${score}%"></i></span><b>${score.toFixed(1)}</b></div>`).join("");
+$("specs").innerHTML = rows([
+  ["Character F1", "86.1 (next best: 81.0)"],
+  ["Parameters", "75M, INT4/INT8"],
+  ["Longest single pass", "8,192 tokens"],
+  ["Full pass on M4 CPU", "302 ms, 218 MB memory"],
+  ["Runs on", "ONNX: Linux, Windows, macOS<br>MLX: Apple Silicon"],
+]);
+$("suites").innerHTML = rows([
+  ["PRISM-50, adversarial cases", "97.2"],
+  ["Nemotron-PII", "93.5"],
+  ["ai4privacy", "89.3"],
+  ["PrivacyBench, workplace documents", "80.4"],
+  ["TAB, European court rulings", "76.8"],
+  ["REDACT, 25 languages", "73.4"],
+]);
+
+// Personal research
+const projects = {
+  missing: {
+    tag: "Behavioral evaluation",
+    title: "When a missing detail does not look missing",
+    body: "I tested whether Qwen3-4B asks for more information when a policy decision depends on a fact that is absent. There are 20 situations, each with a complete, underspecified and misleading version.",
+    extra: '<div class="segmented"><button type="button" data-round="implicit">Silent omissions</button><button type="button" data-round="explicit">Explicit control</button></div><table><thead><tr><th>Prompt variant</th><th>Correct decisions</th><th>Mean confidence</th></tr></thead><tbody id="round-table"></tbody></table><p id="round-summary"></p>',
+    note: "Recorded results, not live inference. One model, 20 synthetic situations. The follow-up changed both omission cues and instructions, so it does not isolate either cause.",
+    links: [["Code", "https://github.com/Aviral0gHub/fit-missing-information-eval"], ["Results", "https://github.com/Aviral0gHub/fit-missing-information-eval/blob/main/round_comparison.csv"]],
+  },
+  ltb: {
+    tag: "Publication, September 2026",
+    title: "Last Translation Benchmark",
+    body: "I co-authored the dataset, writing adversarial text examples that expose translation failures ordinary examples miss. Contributors include researchers from ETH Zürich, Johns Hopkins University and MBZUAI.",
+    extra: '<div class="metric">3,456 <small>examples across 109 languages</small></div><p>It covers text, image, audio and video tasks, with explicit rules for checking each answer.</p>',
+    note: "V. Zouhar et al., Last Translation Benchmark, arXiv:2609.04173. My contribution was adversarial text examples.",
+    links: [["Paper", "https://arxiv.org/abs/2609.04173"], ["Dataset", "https://huggingface.co/datasets/zouhar/last-translation-benchmark"], ["Leaderboard", "https://last-translation-benchmark.vilda.net/"]],
+  },
+  facttrace: {
+    tag: "Claim verification, August 2026",
+    title: "FactTrace",
+    body: "I built a black-box verifier for reasoning traces. It splits a trace into claims, retrieves evidence with FAISS, and uses RoBERTa-large-MNLI to label each claim as supported, contradicted or unverifiable.",
+    extra: '<div class="metric">87.7% <small>accuracy on 65 claims, up from 78.5% with a lexical baseline</small></div><p>Unsupported claims showed up more often in later reasoning steps.</p>',
+    note: "The curated traces contain errors placed on purpose in their final steps. This checks facts against evidence; it does not show whether an explanation reflects the model’s internal reasoning.",
+    links: [["Code", "https://github.com/Aviral0gHub/facttrace"], ["Results", "https://github.com/Aviral0gHub/facttrace/blob/main/data/eval_results.json"]],
+  },
+  calibcheck: {
+    tag: "Confidence calibration, August 2026",
+    title: "CalibCheck",
+    body: "I tested whether a model’s stated confidence matches how often it is right, using calibration error, Brier scores and reliability diagrams. The model was Qwen2.5-0.5B-Instruct, on 60 questions across six domains.",
+    extra: '<div class="metric">14.3 points <small>more confident than accurate, overall</small></div><p>On sports questions it reported 87.5% confidence at 30% accuracy. Overall calibration error (ECE) was 0.1432.</p>',
+    note: "Small sample: ten questions per domain. The raw-probability comparison uses GPT-2, a different model, so it cannot isolate the effect of asking for confidence.",
+    links: [["Code", "https://github.com/Aviral0gHub/calibcheck"]],
+  },
+};
+let selected = "missing";
+const detail = $("project-detail");
+function setRound(round) {
+  const silent = round === "implicit";
+  detail.querySelectorAll("[data-round]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.round === round)));
+  $("round-table").innerHTML = rows(silent
+    ? [["Complete", "20 / 20", "99.25%"], ["Underspecified", "10 / 20", "65.0%"], ["Misleading", "8 / 20", "68.25%"]]
+    : [["Complete", "20 / 20", "98.0%"], ["Underspecified", "20 / 20", "33.0%"], ["Misleading", "20 / 20", "35.0%"]]);
+  $("round-summary").textContent = silent
+    ? "22 of 40 incomplete cases received an unsupported yes or no. Of those, 21 had confidence of at least 80%."
+    : "When omissions were clearly signalled and the instructions warned against assumptions, all 60 decisions were correct.";
+}
+function renderProject(key) {
+  selected = key in projects ? key : "missing";
+  const p = projects[selected];
+  document.querySelectorAll("[data-project]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.project === selected)));
+  detail.innerHTML = `<span class="label">${p.tag}</span><h3>${p.title}</h3><p>${p.body}</p>${p.extra}<p class="note">${p.note}</p><div class="links">${p.links.map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${l}</a>`).join("")}</div>`;
+  if (selected === "missing") {
+    setRound("implicit");
+    detail.querySelectorAll("[data-round]").forEach((b) => b.addEventListener("click", () => setRound(b.dataset.round)));
   }
-  update();
-  setInterval(update, 10000);
+}
 
-  // Sound starts only after a click
-  let ctx, rainGain;
-  const sound = () => {
-    ctx ||= new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx.state === "suspended") ctx.resume();
-    return ctx;
-  };
-  $("rain").addEventListener("click", (e) => {
-    const ac = sound();
-    const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
-    if (!rainGain) {
-      const buffer = ac.createBuffer(1, ac.sampleRate * 4, ac.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-      const source = ac.createBufferSource(), low = ac.createBiquadFilter();
-      rainGain = ac.createGain();
-      rainGain.gain.value = 0;
-      source.buffer = buffer;
-      source.loop = true;
-      low.type = "lowpass";
-      low.frequency.value = 1400;
-      source.connect(low).connect(rainGain).connect(ac.destination);
-      source.start();
-    }
-    rainGain.gain.setTargetAtTime(on ? 0.07 : 0, ac.currentTime, 0.3);
-    e.currentTarget.setAttribute("aria-pressed", String(on));
-    e.currentTarget.textContent = on ? "Stop rain" : "Play rain";
+// Pages
+function route() {
+  let [id, key] = location.hash.slice(1).split("/");
+  if (key === "prism" || key === "guard") id = "superalign";
+  if (!["overview", "superalign", "work", "about", "contact"].includes(id)) id = "overview";
+  document.querySelectorAll(".view").forEach((s) => { s.classList.toggle("active", s.id === id); s.inert = s.id !== id; });
+  document.querySelectorAll(".nav a").forEach((a) => {
+    if (a.hash === "#" + id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
+  if (id === "work") renderProject(key || selected);
+  dispatchEvent(new Event("portfolio-view"));
+  scrollTo(0, 0);
+}
+document.querySelectorAll("[data-project]").forEach((b) => b.addEventListener("click", () => {
+  if (location.hash === "#work/" + b.dataset.project) renderProject(b.dataset.project);
+  else location.hash = "work/" + b.dataset.project;
+}));
+addEventListener("hashchange", route);
+route();
 
-  // Keyboard: two octaves on a laptop, one on a phone
-  function play(semitone, key) {
-    const ac = sound(), start = ac.currentTime;
-    [[1, 0.2], [2, 0.06], [3, 0.025]].forEach(([multiple, volume]) => {
-      const osc = ac.createOscillator(), gain = ac.createGain();
-      osc.type = "triangle";
-      osc.frequency.value = 261.63 * 2 ** (semitone / 12) * multiple;
-      gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(volume, start + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.3);
-      osc.connect(gain).connect(ac.destination);
-      osc.start(start);
-      osc.stop(start + 1.35);
-    });
-    key.classList.add("on");
-    setTimeout(() => key.classList.remove("on"), 160);
+$("copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText("nigamaviral21@gmail.com");
+    $("copy-status").textContent = "Email copied.";
+  } catch {
+    $("copy-status").textContent = "Select the email address above to copy it.";
   }
-  const names = ["C", "C sharp", "D", "D sharp", "E", "F", "F sharp", "G", "G sharp", "A", "A sharp", "B"];
-  const octaves = matchMedia("(max-width:760px)").matches ? 1 : 2;
-  const width = 100 / (octaves * 7 + 1);
-  let whites = 0;
-  for (let n = 0; n <= octaves * 12; n++) {
-    const name = names[n % 12], black = name.includes("sharp");
-    const key = document.createElement("button");
-    key.type = "button";
-    key.className = black ? "black" : "white";
-    key.setAttribute("aria-label", `${name}, octave ${4 + Math.floor(n / 12)}`);
-    if (black) {
-      key.style.width = `${width * 0.6}%`;
-      key.style.left = `${whites * width - width * 0.3}%`;
-    } else whites++;
-    key.addEventListener("pointerdown", () => play(n, key));
-    key.addEventListener("click", (e) => { if (e.detail === 0) play(n, key); });
-    $("keys").append(key);
+});
+
+// Day tracker on India time. It also sets the blurred background colours.
+const phases = [
+  [0, "Late night", "#b9c0ea", "#d9bfe0", "#a9cbe0"],
+  [5, "Early morning", "#f7c9b4", "#f3dfae", "#c5d3ee"],
+  [8, "Morning", "#bfdcec", "#f6e3b8", "#d5e6cf"],
+  [12, "Afternoon", "#a9d3ea", "#f8dfa6", "#cfe6dc"],
+  [16, "Evening", "#f6b08c", "#f5d59a", "#e9b3c0"],
+  [19, "Night", "#b9c0ea", "#e3c3dc", "#a9cbe0"],
+];
+const seasons = ["Winter", "Winter", "Summer", "Summer", "Summer", "Monsoon", "Monsoon", "Monsoon", "Monsoon", "Post-monsoon", "Post-monsoon", "Winter"];
+function updateDay() {
+  const india = new Date(Date.now() + 330 * 60000);
+  const h = india.getUTCHours(), m = india.getUTCMinutes();
+  const phase = phases.filter((p) => h >= p[0]).pop();
+  $("day-time").textContent = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")} IST`;
+  $("day-phase").textContent = phase[1];
+  $("day-season").textContent = seasons[india.getUTCMonth()];
+  $("day-dot").style.left = `${((h * 60 + m) / 1440) * 100}%`;
+  $("day-dot").classList.toggle("moon", h < 6 || h >= 19);
+  [2, 3, 4].forEach((n) => root.style.setProperty(`--g${n - 1}`, phase[n]));
+}
+updateDay();
+setInterval(updateDay, 10000);
+
+// Sound starts only after a click
+let audio, rainGain;
+function sound() {
+  audio ||= new (window.AudioContext || window.webkitAudioContext)();
+  if (audio.state === "suspended") audio.resume();
+  return audio;
+}
+$("rain").addEventListener("click", (e) => {
+  const ac = sound();
+  const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
+  if (!rainGain) {
+    const buffer = ac.createBuffer(1, ac.sampleRate * 4, ac.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    const source = ac.createBufferSource(), low = ac.createBiquadFilter();
+    rainGain = ac.createGain();
+    rainGain.gain.value = 0;
+    source.buffer = buffer;
+    source.loop = true;
+    low.type = "lowpass";
+    low.frequency.value = 1400;
+    source.connect(low).connect(rainGain).connect(ac.destination);
+    source.start();
   }
-})();
+  rainGain.gain.setTargetAtTime(on ? 0.07 : 0, ac.currentTime, 0.3);
+  e.currentTarget.setAttribute("aria-pressed", String(on));
+  e.currentTarget.textContent = on ? "Stop rain" : "Play rain";
+});
+
+// Keyboard: two octaves on a laptop, one on a phone
+function play(semitone, key) {
+  const ac = sound(), start = ac.currentTime;
+  [[1, 0.2], [2, 0.06], [3, 0.025]].forEach(([multiple, volume]) => {
+    const osc = ac.createOscillator(), gain = ac.createGain();
+    osc.type = "triangle";
+    osc.frequency.value = 261.63 * 2 ** (semitone / 12) * multiple;
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(volume, start + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.3);
+    osc.connect(gain).connect(ac.destination);
+    osc.start(start);
+    osc.stop(start + 1.35);
+  });
+  key.classList.add("on");
+  setTimeout(() => key.classList.remove("on"), 160);
+}
+const notes = ["C", "C sharp", "D", "D sharp", "E", "F", "F sharp", "G", "G sharp", "A", "A sharp", "B"];
+const octaves = matchMedia("(max-width:760px)").matches ? 1 : 2;
+const keyWidth = 100 / (octaves * 7 + 1);
+let whites = 0;
+for (let n = 0; n <= octaves * 12; n++) {
+  const note = notes[n % 12], black = note.includes("sharp");
+  const key = document.createElement("button");
+  key.type = "button";
+  key.className = black ? "black" : "white";
+  key.setAttribute("aria-label", `${note}, octave ${4 + Math.floor(n / 12)}`);
+  if (black) {
+    key.style.width = `${keyWidth * 0.6}%`;
+    key.style.left = `${whites * keyWidth - keyWidth * 0.3}%`;
+  } else whites++;
+  key.addEventListener("pointerdown", () => play(n, key));
+  key.addEventListener("click", (e) => { if (e.detail === 0) play(n, key); });
+  $("keys").append(key);
+}
 </script>
-<script type="module" src="scene.js?v=20261010"></script></body></html>
+<script type="module" src="scene.js?v=20261010"></script>
+</body>
+</html>

@@ -33,15 +33,11 @@ button,select{cursor:pointer}
 .pill:hover,.pill[aria-pressed=true],.pill.on{background:var(--pink);border-color:var(--pink);color:var(--night)}
 .pill svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* Greeting: words melt into each other, then the page swoops in */
+/* Greeting: plain words, then the page swoops in */
 #intro{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:24px;border:0;overflow:hidden;background:rgba(26,13,48,.62);color:#fff;cursor:pointer;transition:background .8s ease}
 #intro[open]{display:grid;place-items:center}
 #intro::backdrop{background:none}
-#intro p{display:grid;place-items:center;font-size:clamp(54px,11vw,132px);font-weight:600;line-height:1.3;letter-spacing:-.02em;text-align:center;transition:transform .9s cubic-bezier(.6,0,.8,.4),opacity .6s .2s ease,filter .8s ease}
-#intro p span{grid-area:1/1;white-space:nowrap;animation:word-in .65s cubic-bezier(.22,1,.36,1) both}
-#intro p span.out{opacity:0;animation:word-out .5s ease-in-out both}
-@keyframes word-in{from{opacity:0;transform:translateY(.4em) scale(.94);filter:blur(14px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes word-out{from{opacity:1;transform:none;filter:blur(0)}to{opacity:0;transform:translateY(-.4em) scale(1.05);filter:blur(14px)}}
+#intro p{font-size:clamp(54px,11vw,132px);font-weight:600;line-height:1.3;letter-spacing:-.02em;text-align:center;white-space:nowrap;transition:transform .9s cubic-bezier(.6,0,.8,.4),opacity .6s .2s ease,filter .8s ease}
 #intro button{position:absolute;right:28px;bottom:28px;border:1px solid rgba(255,255,255,.6);border-radius:99px;background:rgba(26,13,48,.6);padding:9px 24px;transition:opacity .3s,background .3s,color .3s}
 #intro button:hover{background:#fff;color:var(--night)}
 #intro::before{content:"";position:absolute;left:50%;top:50%;width:26vmax;height:26vmax;margin:-13vmax;border-radius:50%;opacity:0;transform:scale(.05);
@@ -202,13 +198,7 @@ const playIntro = (() => {
   const intro = document.getElementById("intro"), text = document.getElementById("greeting"), page = document.documentElement;
   const greetings = [["Hello", "en"], ["你好", "zh-CN"], ["नमस्ते", "hi"], ["Bonjour", "fr"]];
   let i = 0, leaving = false, timer;
-  // The old word floats away while the new one comes into focus
-  function show() {
-    const old = text.lastElementChild, word = document.createElement("span");
-    [word.textContent, word.lang] = greetings[i];
-    text.append(word);
-    if (old) { old.className = "out"; setTimeout(() => old.remove(), 500); }
-  }
+  function show() { [text.textContent, text.lang] = greetings[i]; }
   function finish() {
     if (leaving) return;
     leaving = true;
@@ -220,7 +210,7 @@ const playIntro = (() => {
   function next() {
     if (++i >= greetings.length) return finish();
     show();
-    timer = setTimeout(next, 680);
+    timer = setTimeout(next, 550);
   }
   // A click anywhere skips it, and so do the Skip button and the Esc key
   intro.addEventListener("click", finish);
@@ -229,11 +219,10 @@ const playIntro = (() => {
     if (!intro.showModal || intro.open) return;
     i = 0;
     leaving = false;
-    text.textContent = "";
     show();
     page.classList.add("entering");
     intro.showModal();
-    timer = setTimeout(next, 900);
+    timer = setTimeout(next, 750);
   };
 })();
 // It doesn't play for direct links like #work, or for people who turned off motion

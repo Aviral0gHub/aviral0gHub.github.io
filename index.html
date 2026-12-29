@@ -109,9 +109,14 @@ h3{font-size:20px;line-height:1.35;font-weight:600}
 .lead{font-size:19px;line-height:1.6;max-width:720px}
 .note{font-size:14px;line-height:1.65;color:var(--muted);max-width:720px;margin-top:18px}
 
-/* Experience: pencil and marker strokes */
-.story{max-width:800px;margin-top:26px;font-size:clamp(18px,1.9vw,21px);line-height:1.85;color:var(--text)}
-.story p+p{margin-top:20px}
+/* Experience, with pencil and marker strokes */
+.role{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;margin-top:26px;font-size:20px;font-weight:600}
+.role small{font-size:15px;font-weight:400;color:var(--muted)}
+.segment{display:grid;grid-template-columns:230px 1fr;gap:12px 36px;padding:28px 0;border-top:1px solid var(--line)}
+.role+.segment{margin-top:22px}
+.segment:last-child{padding-bottom:0}
+.segment p{color:var(--text)}
+.segment p+p{margin-top:14px}
 .pencil{color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;padding-bottom:.3em;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23ff6a2b' stroke-linecap='round'%3E%3Cpath d='M3 7C46 2 118 3 197 5' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M13 13C70 8 138 9 189 11' stroke-width='2' vector-effect='non-scaling-stroke' opacity='.75'/%3E%3C/g%3E%3C/svg%3E") no-repeat 0 100%/100% .45em}
 .pencil:hover{color:var(--orange)}
@@ -158,7 +163,7 @@ footer span{display:inline-block;background:var(--panel);border-radius:99px;padd
   header .wrap{flex-wrap:wrap;gap:8px 12px;padding:10px 0;font-size:14px}
   header nav{gap:14px;margin-right:auto}
   .music .pill{padding:6px 12px}
-  .hero-foot,.demo,.two{grid-template-columns:1fr}
+  .hero-foot,.demo,.two,.segment{grid-template-columns:1fr}
   .sun{width:110px;height:110px;margin:-55px}
   .demo textarea,#found{min-height:190px}
 }
@@ -262,12 +267,21 @@ footer span{display:inline-block;background:var(--panel);border-radius:99px;padd
 
 <section id="work"><div class="wrap panel">
   <h2>Experience</h2>
-  <p class="sub">AI Safety Intern, December 2026 to now</p>
-  <div class="story">
-    <p>At <a class="pencil" href="https://superalign.ai?utm_source=aviral-portfolio&amp;utm_medium=referral" target="_blank" rel="noopener"><img src="superalign.png" alt="" onerror="this.remove()">SuperAlign</a>, I work on <span class="marker">models that keep AI agents safe</span>.</p>
-    <p>Right now that means an internal model that catches <span class="marker">prompt injections and jailbreaks</span> before they reach an agent. It’s still in development, so more on that when it’s out.</p>
-    <p>I also worked with the team on <a class="pencil" href="https://superalign.ai/writing/introducing-prism-2?utm_source=aviral-portfolio&amp;utm_medium=referral" target="_blank" rel="noopener">Prism 2 ↗</a>, which finds private data in text, right on your device.</p>
-    <p>Day to day, I generate and clean datasets, train models, and test them until they break.</p>
+  <div class="role"><span>AI Safety Intern, <a class="pencil" href="https://superalign.ai?utm_source=aviral-portfolio&amp;utm_medium=referral" target="_blank" rel="noopener"><img src="superalign.png" alt="" onerror="this.remove()">SuperAlign</a></span><small>December 2026 to now</small></div>
+  <div class="segment">
+    <h3>Prompt attack defense</h3>
+    <p>I’m working on an internal model that catches <span class="marker">jailbreaks, prompt injections</span> and other prompt-based attacks. It’s still in development. More when it’s out.</p>
+  </div>
+  <div class="segment">
+    <h3>Private data detection</h3>
+    <div>
+      <p>I worked on <span class="marker">Prism 2</span> as part of the SuperAlign team. It finds private data in text, right on your device.</p>
+      <p><a class="pill" href="https://superalign.ai/writing/introducing-prism-2?utm_source=aviral-portfolio&amp;utm_medium=referral" target="_blank" rel="noopener">Read about Prism 2 on SuperAlign ↗</a></p>
+    </div>
+  </div>
+  <div class="segment">
+    <h3>Day to day</h3>
+    <p>Generating and cleaning datasets, training models, and testing them to see where they break.</p>
   </div>
 </div></section>
 
@@ -471,6 +485,7 @@ $("reset").addEventListener("click", () => { $("message").value = sample; scan()
 scan();
 
 // Music: original pieces, generated in the browser. Off until someone clicks.
+const VOLUME = 0.35; // Lower this to make all the music quieter
 let ac, output, noise, bus, loop, nextBar = 0, barCount = 0;
 function startAudio() {
   ac = new (window.AudioContext || window.webkitAudioContext)();
@@ -483,7 +498,10 @@ function startAudio() {
   noise = ac.createBuffer(1, ac.sampleRate * 0.3, ac.sampleRate);
   const n = noise.getChannelData(0);
   for (let i = 0; i < n.length; i++) n[i] = Math.random() * 2 - 1;
-  output = ac.createGain();
+  // Everything passes through a soft filter that takes the edge off
+  output = ac.createBiquadFilter();
+  output.type = "lowpass";
+  output.frequency.value = 1600;
   const echo = ac.createConvolver(), wet = ac.createGain(), limit = ac.createDynamicsCompressor();
   echo.buffer = room;
   wet.gain.value = 0.35;
@@ -502,16 +520,16 @@ function tone(type, midi, start, length, volume, attack) {
   osc.start(start);
   osc.stop(start + length + 0.05);
 }
-function pianoKey(midi, start, volume, length = 2.6) {
-  [[0, 1], [12, 0.4], [19.02, 0.16], [24, 0.08]].forEach(([up, amount], i) =>
-    tone("sine", midi + up, start, length / (1 + i * 0.5), volume * amount, 0.008));
+function pianoKey(midi, start, volume, length = 3) {
+  [[0, 1], [12, 0.35], [19.02, 0.12], [24, 0.05]].forEach(([up, amount], i) =>
+    tone("sine", midi + up, start, length / (1 + i * 0.5), volume * amount, 0.012));
 }
 function drum(start, kind) {
   if (kind === "kick") {
     const osc = ac.createOscillator(), gain = ac.createGain();
     osc.frequency.setValueAtTime(105, start);
     osc.frequency.exponentialRampToValueAtTime(42, start + 0.13);
-    gain.gain.setValueAtTime(0.28, start);
+    gain.gain.setValueAtTime(0.2, start);
     gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.28);
     osc.connect(gain).connect(bus);
     osc.start(start);
@@ -522,32 +540,32 @@ function drum(start, kind) {
   const snare = kind === "snare";
   src.buffer = noise;
   filter.type = snare ? "bandpass" : "highpass";
-  filter.frequency.value = snare ? 1700 : 7500;
-  gain.gain.setValueAtTime(snare ? 0.09 : 0.018, start);
+  filter.frequency.value = snare ? 1500 : 6000;
+  gain.gain.setValueAtTime(snare ? 0.07 : 0.03, start);
   gain.gain.exponentialRampToValueAtTime(0.0001, start + (snare ? 0.17 : 0.05));
   src.connect(filter).connect(gain).connect(bus);
   src.start(start);
 }
 const styles = {
   piano: {
-    length: 3.5,
+    length: 4.8,
     chords: [[48, 55, 60, 64, 67], [45, 52, 57, 60, 64], [41, 48, 53, 57, 60], [43, 50, 55, 59, 62]],
     melody: [[[0, 79], [1.5, 76], [3, 74]], [[0, 72], [2, 76]], [[0.5, 77], [1.5, 76], [3, 72]], [[0, 74], [2.5, 71]],
       [[0, 76], [1, 79], [2.5, 83]], [[0, 81], [2, 76]], [[0, 77], [1, 76], [2, 74], [3, 72]], [[0, 74]]],
     play(start, bar) {
       const beat = this.length / 4, chord = this.chords[bar % 4];
-      [0, 1, 2, 3, 4, 3, 2, 1].forEach((k, i) => pianoKey(chord[k], start + (i * beat) / 2, i ? 0.05 : 0.085));
-      this.melody[bar % 8].forEach(([b, key]) => pianoKey(key, start + b * beat, 0.1, 3));
+      [0, 1, 2, 3, 4, 3, 2, 1].forEach((k, i) => pianoKey(chord[k], start + (i * beat) / 2, i ? 0.045 : 0.075));
+      this.melody[bar % 8].forEach(([b, key]) => pianoKey(key, start + b * beat, 0.08, 3.6));
     },
   },
   lofi: {
-    length: 3.2,
+    length: 3.4,
     chords: [[50, 53, 57, 60, 64], [43, 53, 57, 59, 64], [48, 52, 55, 59, 62], [45, 52, 55, 60, 64]],
     melody: [[[1.5, 72], [2, 74], [3.5, 69]], [[1, 71], [2.5, 67]], [[0.5, 74], [1.5, 76], [3, 71]], [[2, 72], [3, 69]]],
     play(start, bar) {
       const beat = this.length / 4, chord = this.chords[bar % 4];
-      [[0, 0.055], [2.5, 0.035]].forEach(([b, v]) => chord.forEach((key) => tone("triangle", key, start + b * beat, 1.9, v, 0.02)));
-      if (bar % 8 > 1) this.melody[bar % 4].forEach(([b, key]) => pianoKey(key, start + b * beat, 0.06, 1.8));
+      [[0, 0.05], [2.5, 0.03]].forEach(([b, v]) => chord.forEach((key) => tone("triangle", key, start + b * beat, 2, v, 0.02)));
+      if (bar % 8 > 1) this.melody[bar % 4].forEach(([b, key]) => pianoKey(key, start + b * beat, 0.055, 1.8));
       [0, 2.5].forEach((b) => drum(start + b * beat, "kick"));
       [1, 3].forEach((b) => drum(start + b * beat, "snare"));
       for (let i = 0; i < 8; i++) drum(start + (i * beat) / 2 + (i % 2 ? 0.045 : 0), "hat");
@@ -558,7 +576,7 @@ const styles = {
     chords: [[53, 57, 60, 64], [52, 55, 60, 64], [50, 53, 57, 60], [46, 53, 57, 62]],
     play(start, bar) {
       this.chords[bar % 4].forEach((key) => { tone("sine", key, start, 9, 0.07, 3); tone("triangle", key + 12, start, 9, 0.016, 3.5); });
-      pianoKey([84, 79, 81, 77][bar % 4], start + 2.5, 0.035, 4);
+      pianoKey([84, 79, 81, 77][bar % 4], start + 2.5, 0.03, 4);
     },
   },
 };
@@ -583,7 +601,9 @@ async function startMusic() {
   await ac.resume();
   stopMusic();
   bus = ac.createGain();
-  bus.gain.value = 0.8;
+  // Fades in gently instead of starting at full volume
+  bus.gain.setValueAtTime(0.0001, ac.currentTime);
+  bus.gain.linearRampToValueAtTime(VOLUME, ac.currentTime + 2);
   bus.connect(output);
   nextBar = 0;
   barCount = 0;

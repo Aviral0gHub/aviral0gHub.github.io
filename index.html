@@ -34,24 +34,21 @@ button,select{cursor:pointer}
 .pill svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* Greeting: words melt into each other, then the page swoops in */
-#intro{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:24px;border:0;overflow:hidden;background:rgba(26,13,48,.5);color:#fff;cursor:pointer;transition:background .8s ease}
+#intro{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:24px;border:0;overflow:hidden;background:rgba(26,13,48,.62);color:#fff;cursor:pointer;transition:background .8s ease}
 #intro[open]{display:grid;place-items:center}
 #intro::backdrop{background:none}
-#intro p{display:grid;place-items:center;font-size:clamp(54px,11vw,132px);font-weight:600;line-height:1.3;letter-spacing:-.02em;text-align:center;text-shadow:0 2px 10px rgba(20,8,40,.5),0 6px 44px rgba(20,8,40,.8);transition:transform .9s cubic-bezier(.6,0,.8,.4),opacity .6s .2s ease,filter .8s ease}
+#intro p{display:grid;place-items:center;font-size:clamp(54px,11vw,132px);font-weight:600;line-height:1.3;letter-spacing:-.02em;text-align:center;transition:transform .9s cubic-bezier(.6,0,.8,.4),opacity .6s .2s ease,filter .8s ease}
 #intro p span{grid-area:1/1;white-space:nowrap;animation:word-in .65s cubic-bezier(.22,1,.36,1) both}
 #intro p span.out{opacity:0;animation:word-out .5s ease-in-out both}
 @keyframes word-in{from{opacity:0;transform:translateY(.4em) scale(.94);filter:blur(14px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes word-out{from{opacity:1;transform:none;filter:blur(0)}to{opacity:0;transform:translateY(-.4em) scale(1.05);filter:blur(14px)}}
 #intro button{position:absolute;right:28px;bottom:28px;border:1px solid rgba(255,255,255,.6);border-radius:99px;background:rgba(26,13,48,.6);padding:9px 24px;transition:opacity .3s,background .3s,color .3s}
 #intro button:hover{background:#fff;color:var(--night)}
-/* Soft glow that breathes behind the words */
-#intro::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:80vmin;height:80vmin;margin:-40vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,79,168,.32),rgba(255,182,112,.12) 45%,transparent 70%);transition:opacity .6s ease;animation:breathe 2.4s ease-in-out infinite alternate}
-@keyframes breathe{from{transform:scale(.85)}to{transform:scale(1.2)}}
 #intro::before{content:"";position:absolute;left:50%;top:50%;width:26vmax;height:26vmax;margin:-13vmax;border-radius:50%;opacity:0;transform:scale(.05);
   background:radial-gradient(circle,transparent 48%,var(--orange) 54%,var(--pink) 61%,#7a3bd0 66%,transparent 71%)}
 #intro.leaving{background:transparent}
 #intro.leaving p{transform:scale(5);opacity:0;filter:blur(10px)}
-#intro.leaving button,#intro.leaving::after{opacity:0}
+#intro.leaving button{opacity:0}
 #intro.leaving::before{animation:burst 1s cubic-bezier(.2,.6,.3,1) forwards}
 @keyframes burst{0%{opacity:0;transform:scale(.05)}25%{opacity:.8}100%{opacity:0;transform:scale(9)}}
 .coast,header,main{transition:transform 1.25s cubic-bezier(.16,1.1,.3,1),filter .9s,opacity .7s}
@@ -203,7 +200,7 @@ footer select{border:1px solid var(--line);border-radius:99px;background:#22123c
 // The greeting plays on load, and again from the Replay intro button
 const playIntro = (() => {
   const intro = document.getElementById("intro"), text = document.getElementById("greeting"), page = document.documentElement;
-  const greetings = [["Hello", "en"], ["नमस्ते", "hi"], ["ನಮಸ್ಕಾರ", "kn"], ["Bonjour", "fr"], ["Hallo", "de"], ["Ciao", "it"]];
+  const greetings = [["Hello", "en"], ["你好", "zh-CN"], ["नमस्ते", "hi"], ["Bonjour", "fr"]];
   let i = 0, leaving = false, timer;
   // The old word floats away while the new one comes into focus
   function show() {

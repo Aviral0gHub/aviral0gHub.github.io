@@ -592,6 +592,7 @@ function stopMusic() {
   clearInterval(loop);
   if (!bus) return;
   const old = bus;
+  old.gain.cancelScheduledValues(ac.currentTime);
   old.gain.setTargetAtTime(0, ac.currentTime, 0.25);
   setTimeout(() => old.disconnect(), 1500);
   bus = null;

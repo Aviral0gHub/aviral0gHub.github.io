@@ -81,10 +81,11 @@ header a:hover{color:var(--pink)}
 .hero{min-height:calc(100svh - 62px);display:flex;flex-direction:column;justify-content:space-between;gap:56px;padding:clamp(36px,8vh,88px) 0 34px;text-shadow:0 2px 16px rgba(20,8,40,.75)}
 h1{font-size:clamp(38px,6vw,78px);font-weight:600;line-height:1.15;letter-spacing:-.035em}
 .name{white-space:nowrap}
-/* A classic white italic with a very thin neon line under it */
-.first{position:relative;display:inline-block;font:italic 600 1.18em/1.15 "Playfair Display",Georgia,serif;letter-spacing:.005em;color:#fff}
-.first::after{content:"";position:absolute;left:.04em;right:.02em;bottom:-.04em;height:2px;border-radius:2px;background:#ffe3f1;
-  box-shadow:0 0 4px #ff9fce,0 0 10px #ff4fa8,0 0 20px rgba(255,79,168,.6)}
+/* A big white italic with a neon pencil stroke under it */
+.first{position:relative;display:inline-block;font:italic 600 1.5em/1.15 "Playfair Display",Georgia,serif;letter-spacing:.005em;color:#fff}
+.first::after{content:"";position:absolute;left:-.02em;right:-.04em;bottom:-.1em;height:.2em;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M3 7C46 2 118 3 197 5' stroke='%23ff4fa8' stroke-width='4' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M3 7C46 2 118 3 197 5' stroke='%23ffe3f1' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M13 13C70 8 138 9 189 11' stroke='%23ff86bf' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/g%3E%3C/svg%3E") no-repeat 0 0/100% 100%;
+  filter:drop-shadow(0 0 3px #ff4fa8) drop-shadow(0 0 10px rgba(255,79,168,.75))}
 .photo{display:inline-block;width:1.45em;height:1.45em;border-radius:50%;object-fit:cover;vertical-align:-.3em;margin-left:.45em;border:3px solid #fff;background:var(--panel);box-shadow:0 8px 30px rgba(20,8,40,.4)}
 .tag{font-size:clamp(21px,2.5vw,29px);font-weight:600;line-height:1.5;margin-top:26px}
 .hello{max-width:34em;margin-top:18px;font-size:clamp(18px,1.8vw,21px);line-height:1.65;color:#fff}

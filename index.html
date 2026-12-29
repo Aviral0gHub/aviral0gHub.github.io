@@ -58,7 +58,7 @@ button{cursor:pointer}
   background-size:230px 190px,310px 240px,170px 210px,270px 150px}
 .sun{position:absolute;width:150px;height:150px;margin:-75px;border-radius:50%;background:var(--sun);box-shadow:0 0 90px 30px color-mix(in srgb,var(--sun) 45%,transparent)}
 .sun.moon{width:70px;height:70px;margin:-35px;box-shadow:0 0 50px 8px rgba(240,240,255,.3)}
-.land{position:absolute;inset:auto 0 0;width:100%;height:52%}
+.land{position:absolute;inset:auto 0 0;width:100%;height:52%;overflow:visible}
 .windows{opacity:calc(.25 + var(--dark)*.75)}
 .glints{animation:glint 5s ease-in-out infinite alternate}
 .boat{animation:sail 140s linear infinite alternate}
@@ -75,17 +75,17 @@ header a:hover{color:var(--pink)}
 
 /* Hero */
 .hero{min-height:calc(100svh - 63px);display:flex;flex-direction:column;justify-content:space-between;gap:44px;padding:clamp(32px,7vh,76px) 0 44px}
-h1{font:400 clamp(66px,12.5vw,158px)/.95 var(--script);text-shadow:0 4px 30px rgba(20,8,40,.45)}
+h1{font:400 clamp(60px,10vw,128px)/.95 var(--script);text-shadow:0 4px 30px rgba(20,8,40,.45)}
 .photo{display:inline-block;width:.82em;height:.82em;border-radius:50%;object-fit:cover;vertical-align:-.12em;margin-left:.12em;border:3px solid #fff;background:var(--panel);box-shadow:0 8px 30px rgba(20,8,40,.4)}
-.tag{font-size:clamp(21px,2.7vw,32px);font-weight:600;line-height:1.5;margin-top:18px;text-shadow:0 2px 14px rgba(20,8,40,.7)}
+.tag{font-size:clamp(21px,2.5vw,29px);font-weight:600;line-height:1.5;margin-top:18px;text-shadow:0 2px 14px rgba(20,8,40,.7)}
 .tag .company{text-shadow:none}
 .hero-foot{display:grid;grid-template-columns:1.8fr 1fr;gap:20px;align-items:end}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.hero .panel{padding:24px 28px}
-.does{list-style:none;padding:0;display:grid;gap:12px;margin-top:10px}
+.hero .panel{padding:22px 28px}
+.does{list-style:none;padding:0;display:grid;gap:6px;margin-top:8px}
 .does li{color:var(--text)}
 .does strong{color:var(--ink);font-weight:600}
-.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-weight:500}
 .links a{color:var(--teal)}
 .day div{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .day output{font-weight:600;font-variant-numeric:tabular-nums}
@@ -169,7 +169,7 @@ footer span{display:inline-block;background:var(--panel);border-radius:99px;padd
   const intro = document.getElementById("intro"), text = document.getElementById("greeting"), root = document.documentElement;
   // No greeting for direct links like #work, or for people who turned off motion
   if (location.hash || !intro.showModal || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  const greetings = [["Hello", "en"], ["नमस्ते", "hi"], ["ನಮಸ್ಕಾರ", "kn"], ["Bonjour", "fr"], ["Hallo", "de"], ["Ciao", "it"]];
+  const greetings = [["Hello", "en"], ["नमस्ते", "hi"], ["ನಮಸ್ಕಾರ", "kn"], ["Bonjour", "fr"]];
   let i = 0, done = false, timer;
   function finish() {
     if (done) return;
@@ -239,10 +239,9 @@ footer span{display:inline-block;background:var(--panel);border-radius:99px;padd
     <div class="panel">
       <h2 style="font-size:20px;letter-spacing:0">I work on making AI systems safer</h2>
       <ul class="does">
-        <li><strong>Building safeguards.</strong> Models that catch prompt injections, jailbreaks and private data leaks.</li>
-        <li><strong>Data and training.</strong> Creating the datasets these models learn from, then training and testing them.</li>
-        <li><strong>Breaking models.</strong> Red teaming and evaluations that show where language models fail.</li>
-        <li><strong>Research.</strong> Whether a model’s reasoning is faithful, and whether its confidence can be trusted.</li>
+        <li><strong>Build:</strong> models that catch prompt attacks and data leaks</li>
+        <li><strong>Break:</strong> red teaming to find where models fail</li>
+        <li><strong>Research:</strong> whether a model’s reasoning and confidence can be trusted</li>
       </ul>
       <p class="links"><a href="Aviral_Nigam_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/Aviral0gHub" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/aviral-nigam-a0b469271/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:nigamaviral21@gmail.com">Email</a></p>
     </div>
